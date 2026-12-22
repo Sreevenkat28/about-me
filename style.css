@@ -493,3 +493,23 @@ h2::after { content: " ✦"; color: var(--accent); font-size: .55em; vertical-al
 @media (max-width: 760px) { .email-card { border-radius: 20px; } }
 
 .all-projects { display: flex; justify-content: center; margin-top: 2rem; }
+
+/* ===== My rocket launch ===== */
+.section-lede { color: var(--muted); font-size: 1.08rem; margin: -1rem 0 2rem; max-width: 40rem; }
+.section-lede strong { color: var(--accent); }
+.launch-media { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 1.75rem; }
+.media-card {
+  margin: 0; padding: .7rem; border-radius: 28px;
+  background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  transition: transform .3s;
+}
+.media-card:hover { transform: translateY(-4px); }
+.media-card video, .media-card img {
+  display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+  border-radius: 20px; background: #0b1020;
+}
+.photo-card img { aspect-ratio: 3 / 4; }
+.photo-card { align-self: center; }
+.media-card figcaption { padding: .75rem .4rem .2rem; font-weight: 600; font-size: .95rem; text-align: center; }
+@media (max-width: 760px) { .launch-media { grid-template-columns: minmax(0, 360px); } }

@@ -37,5 +37,9 @@ js = (HERE / "script.js").read_text(encoding="utf-8")
 # Inline the stylesheet and script, since the iframe can't load local files.
 html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
 html = html.replace('<script src="script.js"></script>', f"<script>{js}</script>")
+# Photos and video load from the public GitHub repo through the jsDelivr CDN,
+# since the page runs inside a frame that can't read files from this folder.
+MEDIA_CDN = "https://cdn.jsdelivr.net/gh/Sreevenkat28/about-me@main/media/"
+html = html.replace('"media/', f'"{MEDIA_CDN}')
 
 components.html(html, height=900, scrolling=True)

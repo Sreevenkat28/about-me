@@ -75,6 +75,17 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
 });
 
+// ===== Launch video: always silent, plays when you scroll to it =====
+const launchVideo = $("launch-video");
+launchVideo.muted = true;
+launchVideo.addEventListener("volumechange", () => { if (!launchVideo.muted) launchVideo.muted = true; });
+if (!reduceMotion) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) launchVideo.play().catch(() => {});
+    else launchVideo.pause();
+  }, { threshold: 0.5 }).observe(launchVideo);
+}
+
 // ===== Menu & buttons: scroll to the right section =====
 // Streamlit shows this page inside a frame, where plain "#about" links can
 // load the wrong page. So every in-page link is handled here instead.

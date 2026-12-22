@@ -1,20 +1,9 @@
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 
-// ===== Dark mode: remember the choice, default to the system setting =====
+// ===== Always dark mode =====
 const root = document.documentElement;
-const store = {
-  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
-};
-root.dataset.theme = store.get("theme") ||
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-$("theme-toggle").addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  store.set("theme", next);
-});
+root.dataset.theme = "dark";
 
 // ===== Stars for dark mode =====
 for (let i = 0; i < 120; i++) {

@@ -4,36 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sreevenkat Aditya Simisetty — About Me</title>
-  <meta name="description" content="About Sreevenkat Aditya Simisetty: student developer building web apps.">
+  <meta name="description" content="About Sreevenkat Aditya Simisetty: high school student, app builder, future aerospace engineer and cricket fan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Background: soft color blobs in light mode, stars in dark mode -->
+  <div class="sky" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div id="stars"></div>
+    <div class="shooting-star"></div>
+  </div>
+
+  <!-- Scroll progress: a little rocket that climbs as you scroll -->
+  <div class="altimeter" aria-hidden="true">
+    <div class="alt-track"><div class="alt-fill" id="alt-fill"></div></div>
+    <div class="alt-rocket" id="alt-rocket">🚀</div>
+  </div>
+
   <header class="nav">
-    <a href="#top" class="logo">SAS</a>
+    <a href="#top" class="logo"><span class="logo-dot"></span>SAS</a>
     <nav>
       <a href="#about">About</a>
+      <a href="#interests">Interests</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#missions">Missions</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark mode">
+      <span class="icon-sun">☀️</span><span class="icon-moon">🌙</span>
+    </button>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Hi, I'm</p>
-      <h1>Sreevenkat Aditya<br><span class="accent">Simisetty</span></h1>
-      <p class="lede">
-        I build web apps that solve real, everyday problems, from tracking money
-        to cutting medicine waste.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn primary">See my projects</a>
-        <a href="#contact" class="btn ghost">Get in touch</a>
+      <div class="hero-text">
+        <p class="eyebrow">👋 Hi, I'm</p>
+        <h1>Sreevenkat Aditya <span class="gradient-text">Simisetty</span></h1>
+        <p class="lede">
+          I'm a high school student who builds apps that help people in need.
+          I'm also fascinated by aerospace engineering and rocket engines,
+          and I love playing cricket.
+        </p>
+        <div class="chips">
+          <span class="chip coral">🎓 High school student</span>
+          <span class="chip violet">🚀 Future aerospace engineer</span>
+          <span class="chip teal">💻 App builder</span>
+          <span class="chip amber">🏏 Cricketer</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn primary">See my projects</a>
+          <a href="#contact" class="btn ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Launch scene -->
+      <div class="launch" id="launch">
+        <div class="countdown" id="countdown">T-3</div>
+        <div class="tower"></div>
+        <div class="rocket-move">
+          <div class="rocket-shake">
+            <svg class="rocket" viewBox="0 0 120 260" aria-label="Rocket">
+              <defs>
+                <linearGradient id="body" x1="0" x2="1">
+                  <stop offset="0" stop-color="#e9eef7"/>
+                  <stop offset=".5" stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#cfd8e8"/>
+                </linearGradient>
+                <linearGradient id="nose" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff6b4a"/>
+                  <stop offset="1" stop-color="#ff3d77"/>
+                </linearGradient>
+                <linearGradient id="fin" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7c5cff"/>
+                  <stop offset="1" stop-color="#5a3df0"/>
+                </linearGradient>
+                <radialGradient id="glass" cx=".35" cy=".35">
+                  <stop offset="0" stop-color="#b8f3ff"/>
+                  <stop offset="1" stop-color="#1fa2c9"/>
+                </radialGradient>
+              </defs>
+              <!-- fins -->
+              <path d="M30 150 L6 205 L6 225 L34 205 Z" fill="url(#fin)"/>
+              <path d="M90 150 L114 205 L114 225 L86 205 Z" fill="url(#fin)"/>
+              <!-- body -->
+              <path d="M60 8 C88 40 92 90 90 150 L90 210 L30 210 L30 150 C28 90 32 40 60 8 Z" fill="url(#body)" stroke="#b5c0d4" stroke-width="1.5"/>
+              <!-- nose cone -->
+              <path d="M60 8 C76 26 84 46 87 66 L33 66 C36 46 44 26 60 8 Z" fill="url(#nose)"/>
+              <!-- stripes -->
+              <rect x="30" y="168" width="60" height="8" fill="#14b8a6"/>
+              <rect x="30" y="180" width="60" height="4" fill="#f5a524"/>
+              <!-- window -->
+              <circle cx="60" cy="108" r="17" fill="#ffffff" stroke="#b5c0d4" stroke-width="2"/>
+              <circle cx="60" cy="108" r="12" fill="url(#glass)"/>
+              <circle cx="55" cy="103" r="3.5" fill="#ffffff" opacity=".8"/>
+              <!-- center fin -->
+              <path d="M56 160 L64 160 L64 222 L56 222 Z" fill="url(#fin)"/>
+              <!-- engine bell -->
+              <path d="M40 210 L80 210 L86 228 L34 228 Z" fill="#5b6478"/>
+            </svg>
+            <div class="flame">
+              <div class="flame-outer"></div>
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+        </div>
+        <div class="smoke" id="smoke"></div>
+        <div class="pad"></div>
+        <div class="ground"></div>
+        <button class="relaunch" id="relaunch" type="button">🚀 Launch again</button>
       </div>
     </section>
 
@@ -42,49 +125,75 @@
       <h2><span class="num">01</span> About me</h2>
       <div class="about-grid">
         <div class="about-text">
-          <!-- ✏️ Edit these paragraphs to tell your own story -->
           <p>
-            I'm a student developer who likes turning ideas into working software.
-            I enjoy the whole process: designing how something should feel,
-            writing the code, and polishing it until it's actually nice to use.
+            I'm a <strong>high school student</strong> who loves turning ideas into
+            real, working software. What drives me most is building
+            <strong>apps that help people in need</strong>, like MediCycle, which
+            gets unused medicines to charities instead of the trash.
           </p>
           <p>
-            Most of my projects start with a question like <em>"why isn't there
-            a simple tool for this?"</em> I work mostly in Python and JavaScript,
-            and I like building with Streamlit, React and plain HTML/CSS.
+            Away from the keyboard, I'm hooked on <strong>aerospace engineering</strong>.
+            I love learning how <strong>rocket engines</strong> work: how fuel and
+            oxidizer burn in a combustion chamber, how a nozzle shapes that into
+            thrust, and how reusable boosters fly back and land.
           </p>
           <p>
-            Outside of coding, I'm into <!-- ✏️ your hobbies --> learning new things,
-            solving problems, and exploring how technology can help people.
+            And when I'm not coding or reading about rockets, you'll probably find
+            me on the field playing <strong>cricket</strong> 🏏.
           </p>
         </div>
         <ul class="facts">
-          <li><span>📍</span> Based in <!-- ✏️ -->your city</li>
-          <li><span>🎓</span> Student</li>
-          <li><span>💻</span> 4+ projects built</li>
-          <li><span>🌱</span> Currently learning AI-powered apps</li>
+          <li><span class="fact-icon coral">🎓</span><div><b>Education</b><small>High school student</small></div></li>
+          <li><span class="fact-icon violet">🚀</span><div><b>Dream</b><small>Aerospace engineering</small></div></li>
+          <li><span class="fact-icon teal">💻</span><div><b>Built</b><small>4+ apps</small></div></li>
+          <li><span class="fact-icon amber">🏏</span><div><b>Sport</b><small>Cricket</small></div></li>
+          <!-- ✏️ Uncomment and fill in if you want to show your city
+          <li><span class="fact-icon pink">📍</span><div><b>Based in</b><small>Your city</small></div></li>
+          -->
         </ul>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests" class="section reveal">
+      <h2><span class="num">02</span> What I'm into</h2>
+      <div class="interests">
+        <article class="interest" style="--c: var(--teal)">
+          <div class="interest-icon">🤝</div>
+          <h3>Apps that help people</h3>
+          <p>I like building software with a real purpose: tools that make life easier for people who need it most.</p>
+        </article>
+        <article class="interest" style="--c: var(--violet)">
+          <div class="interest-icon">🚀</div>
+          <h3>Aerospace &amp; rocket engines</h3>
+          <p>Combustion chambers, nozzles, thrust and orbits. I want to understand how we get things to space and back.</p>
+        </article>
+        <article class="interest" style="--c: var(--amber)">
+          <div class="interest-icon">🏏</div>
+          <h3>Cricket</h3>
+          <p>My favorite sport to play and watch. It's taught me about teamwork, patience and staying calm under pressure.</p>
+        </article>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="section reveal">
-      <h2><span class="num">02</span> Projects</h2>
+      <h2><span class="num">03</span> Projects</h2>
       <div class="cards">
-        <article class="card">
-          <div class="card-icon">💊</div>
+        <article class="card" style="--c: var(--coral)">
+          <div class="card-top"><div class="card-icon">💊</div><span class="badge">Helps people</span></div>
           <h3>MediCycle</h3>
           <p>
             A medicine-donation platform that connects people who have unused,
-            unopened medicines with charities. It has vendor, organization and
-            admin roles, an expiry-aware review queue, and a directory of
-            programs in 120 cities.
+            unopened medicines with charities, with roles for donors,
+            organizations and admins, expiry-aware safety checks, and a
+            directory of programs in 120 cities.
           </p>
           <ul class="tags"><li>Python</li><li>Streamlit</li><li>Apps Script</li></ul>
         </article>
 
-        <article class="card">
-          <div class="card-icon">💸</div>
+        <article class="card" style="--c: var(--teal)">
+          <div class="card-top"><div class="card-icon">💸</div><span class="badge">Live</span></div>
           <h3>Expense Tracker</h3>
           <p>
             A personal finance app for recording income and expenses, tracking
@@ -97,23 +206,23 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon">📝</div>
+        <article class="card" style="--c: var(--violet)">
+          <div class="card-top"><div class="card-icon">📝</div><span class="badge">For students</span></div>
           <h3>Grade Generator</h3>
           <p>
-            A student grade and report card app with classrooms for teachers,
-            weighted GPA, email sign-up, exports to PDF/Excel/Word, and a
-            Claude-powered study assistant.
+            A grade and report card app with classrooms for teachers, weighted
+            GPA, email sign-up, exports to PDF/Excel/Word, and a Claude-powered
+            study assistant.
           </p>
           <ul class="tags"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>Claude API</li></ul>
         </article>
 
-        <article class="card">
-          <div class="card-icon">🧮</div>
+        <article class="card" style="--c: var(--amber)">
+          <div class="card-top"><div class="card-icon">🧮</div><span class="badge">Math</span></div>
           <h3>OmniCalc</h3>
           <p>
             A calculator and graphing app with live evaluation, a canvas graph
-            plotter, split view, history and a glassy dark theme.
+            plotter, split view and calculation history.
           </p>
           <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>CSS</li></ul>
         </article>
@@ -122,39 +231,67 @@
 
     <!-- SKILLS -->
     <section id="skills" class="section reveal">
-      <h2><span class="num">03</span> Skills</h2>
+      <h2><span class="num">04</span> Skills</h2>
       <div class="skills">
-        <div>
+        <div class="skill-group" style="--c: var(--coral)">
           <h4>Languages</h4>
           <ul class="pills"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>SQL</li></ul>
         </div>
-        <div>
+        <div class="skill-group" style="--c: var(--teal)">
           <h4>Tools &amp; frameworks</h4>
           <ul class="pills"><li>Streamlit</li><li>React</li><li>Vite</li><li>SQLite</li><li>Google Apps Script</li><li>Git &amp; GitHub</li></ul>
         </div>
-        <div>
-          <h4>Interests</h4>
-          <ul class="pills"><li>AI apps</li><li>UI design</li><li>Data visualization</li><li>Apps that do good</li></ul>
+        <div class="skill-group" style="--c: var(--violet)">
+          <h4>Exploring</h4>
+          <ul class="pills"><li>Rocket propulsion</li><li>Physics</li><li>AI apps</li><li>UI design</li></ul>
         </div>
       </div>
     </section>
 
+    <!-- MISSIONS -->
+    <section id="missions" class="section reveal">
+      <h2><span class="num">05</span> Mission log</h2>
+      <p class="section-intro">Where I've been and where I'm headed. <!-- ✏️ edit these to match your plans --></p>
+      <ol class="timeline">
+        <li class="done" style="--c: var(--teal)">
+          <span class="stage">Stage 1 · Complete</span>
+          <h3>Learn to code</h3>
+          <p>Started with Python and JavaScript and built my first apps.</p>
+        </li>
+        <li class="done" style="--c: var(--coral)">
+          <span class="stage">Stage 2 · Complete</span>
+          <h3>Build apps that matter</h3>
+          <p>Shipped MediCycle, an expense tracker, a grade generator and a graphing calculator.</p>
+        </li>
+        <li class="active" style="--c: var(--violet)">
+          <span class="stage">Stage 3 · In progress</span>
+          <h3>Dive into aerospace</h3>
+          <p>Learning the physics and math behind rocket engines and spaceflight.</p>
+        </li>
+        <li style="--c: var(--amber)">
+          <span class="stage">Stage 4 · Next</span>
+          <h3>Study aerospace engineering</h3>
+          <p>Head to college for aerospace engineering, and keep building software that helps people.</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="section reveal contact">
-      <h2><span class="num">04</span> Let's connect</h2>
-      <p>Have a question, an idea, or just want to say hi? Reach out.</p>
+      <h2><span class="num">06</span> Let's connect</h2>
+      <p>Want to talk about apps, rockets or cricket? Reach out!</p>
       <div class="contact-links">
         <a class="btn primary" href="https://github.com/Sreevenkat28" target="_blank" rel="noopener">GitHub</a>
         <!-- ✏️ Add your email or other links, e.g.:
         <a class="btn ghost" href="mailto:you@example.com">Email</a>
-        <a class="btn ghost" href="https://linkedin.com/in/yourname">LinkedIn</a>
+        <a class="btn ghost" href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
         -->
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Sreevenkat Aditya Simisetty</p>
+    <p>© <span id="year"></span> Sreevenkat Aditya Simisetty · Built with code and curiosity 🚀</p>
   </footer>
 
   <script src="script.js"></script>

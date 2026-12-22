@@ -28,7 +28,7 @@ for (let i = 0; i < 120; i++) {
 }
 
 // Bigger four-point sparkles across the page
-for (let i = 0; i < 16; i++) {
+for (let i = 0; i < 6; i++) {
   const s = document.createElement("span");
   s.className = "sparkle";
   s.textContent = "✦";
@@ -166,7 +166,7 @@ function runLaunch() {
   resetLaunch();
   if (reduceMotion) {
     launch.classList.add("away", "done");
-    countdown.textContent = "In orbit 🛰️";
+    countdown.textContent = "Landed";
     return;
   }
   void launch.offsetWidth; // restart CSS animations
@@ -180,7 +180,7 @@ function runLaunch() {
     smokeTimer = setInterval(puff, 70);
   });
   at(2400, () => {
-    countdown.textContent = "Liftoff! 🚀";
+    countdown.textContent = "Liftoff";
     countdown.classList.add("go");
     launch.classList.add("liftoff");
   });
@@ -212,7 +212,7 @@ function startFlight() {
   const W = innerWidth, H = innerHeight;
 
   launch.classList.add("away");
-  countdown.textContent = "Exploring the site ✨";
+  countdown.textContent = "In flight";
   flyer.style.width = w + "px";
   flyer.classList.add("on");
 
@@ -282,7 +282,7 @@ function startFlight() {
     } else {
       flyer.classList.remove("on");
       launch.classList.add("done");
-      countdown.textContent = "Docked 🛰️";
+      countdown.textContent = "Landed";
       altRocket.classList.remove("docked");
       void altRocket.offsetWidth;
       altRocket.classList.add("docked");

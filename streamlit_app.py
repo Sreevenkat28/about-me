@@ -7,7 +7,7 @@ import streamlit.components.v1 as components
 HERE = Path(__file__).parent
 
 st.set_page_config(
-    page_title="Sreevenkat Aditya Simisetty — About Me",
+    page_title="Sreevenkat Aditya Simisetty",
     page_icon="👋",
     layout="wide",
     initial_sidebar_state="collapsed",

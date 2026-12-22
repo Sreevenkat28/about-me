@@ -1,13 +1,17 @@
 // Dark mode: remember the choice, default to the system setting
 const root = document.documentElement;
-const saved = localStorage.getItem("theme");
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+const saved = store.get("theme");
 if (saved) root.dataset.theme = saved;
 else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
 
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
-  localStorage.setItem("theme", next);
+  store.set("theme", next);
 });
 
 // Fade sections in as they scroll into view

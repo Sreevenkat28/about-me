@@ -27,6 +27,54 @@ for (let i = 0; i < 120; i++) {
   $("stars").appendChild(s);
 }
 
+// Bigger four-point sparkles across the page
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement("span");
+  s.className = "sparkle";
+  s.textContent = "✦";
+  s.style.cssText =
+    `left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${(8 + Math.random() * 10).toFixed(0)}px;` +
+    `--t:${(2.5 + Math.random() * 3).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
+  $("stars").appendChild(s);
+}
+
+// Stars in the launch scene's sky
+for (let i = 0; i < 28; i++) {
+  const s = document.createElement("span");
+  const size = Math.random() * 2.2 + 0.8;
+  s.className = "launch-star";
+  s.style.cssText =
+    `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 60}%;` +
+    `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
+  $("launch").appendChild(s);
+}
+
+// ===== Cricket: bowl a ball at the stumps =====
+const pitch = $("pitch");
+let bowlTimer = null;
+$("bowl").addEventListener("click", () => {
+  clearTimeout(bowlTimer);
+  pitch.classList.remove("bowled");
+  void pitch.offsetWidth; // restart the animation
+  pitch.classList.add("bowled");
+  bowlTimer = setTimeout(() => pitch.classList.remove("bowled"), 3200);
+});
+
+// ===== Copy email =====
+const copyBtn = $("copy-email");
+copyBtn.addEventListener("click", async () => {
+  const email = copyBtn.dataset.email;
+  let ok = false;
+  try { await navigator.clipboard.writeText(email); ok = true; } catch {
+    const t = document.createElement("textarea");
+    t.value = email; document.body.appendChild(t); t.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    t.remove();
+  }
+  copyBtn.textContent = ok ? "Copied ✓" : "Select & copy";
+  setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
+});
+
 // ===== Menu & buttons: scroll to the right section =====
 // Streamlit shows this page inside a frame, where plain "#about" links can
 // load the wrong page. So every in-page link is handled here instead.

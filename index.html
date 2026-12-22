@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sreevenkat Aditya Simisetty — About Me</title>
+  <meta name="description" content="About Sreevenkat Aditya Simisetty: student developer building web apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">SAS</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Sreevenkat Aditya<br><span class="accent">Simisetty</span></h1>
+      <p class="lede">
+        I build web apps that solve real, everyday problems, from tracking money
+        to cutting medicine waste.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn primary">See my projects</a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <h2><span class="num">01</span> About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <!-- ✏️ Edit these paragraphs to tell your own story -->
+          <p>
+            I'm a student developer who likes turning ideas into working software.
+            I enjoy the whole process: designing how something should feel,
+            writing the code, and polishing it until it's actually nice to use.
+          </p>
+          <p>
+            Most of my projects start with a question like <em>"why isn't there
+            a simple tool for this?"</em> I work mostly in Python and JavaScript,
+            and I like building with Streamlit, React and plain HTML/CSS.
+          </p>
+          <p>
+            Outside of coding, I'm into <!-- ✏️ your hobbies --> learning new things,
+            solving problems, and exploring how technology can help people.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><span>📍</span> Based in <!-- ✏️ -->your city</li>
+          <li><span>🎓</span> Student</li>
+          <li><span>💻</span> 4+ projects built</li>
+          <li><span>🌱</span> Currently learning AI-powered apps</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section reveal">
+      <h2><span class="num">02</span> Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">💊</div>
+          <h3>MediCycle</h3>
+          <p>
+            A medicine-donation platform that connects people who have unused,
+            unopened medicines with charities. It has vendor, organization and
+            admin roles, an expiry-aware review queue, and a directory of
+            programs in 120 cities.
+          </p>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>Apps Script</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💸</div>
+          <h3>Expense Tracker</h3>
+          <p>
+            A personal finance app for recording income and expenses, tracking
+            budgets and savings goals, and asking an AI questions about your spending.
+          </p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Streamlit</li><li>AI</li></ul>
+          <div class="card-links">
+            <a href="https://expense-tracker-zxq6spzzddnitv5c6pm4ry.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a>
+            <a href="https://github.com/Sreevenkat28/expense-tracker" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📝</div>
+          <h3>Grade Generator</h3>
+          <p>
+            A student grade and report card app with classrooms for teachers,
+            weighted GPA, email sign-up, exports to PDF/Excel/Word, and a
+            Claude-powered study assistant.
+          </p>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>Claude API</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧮</div>
+          <h3>OmniCalc</h3>
+          <p>
+            A calculator and graphing app with live evaluation, a canvas graph
+            plotter, split view, history and a glassy dark theme.
+          </p>
+          <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>CSS</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <h2><span class="num">03</span> Skills</h2>
+      <div class="skills">
+        <div>
+          <h4>Languages</h4>
+          <ul class="pills"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>SQL</li></ul>
+        </div>
+        <div>
+          <h4>Tools &amp; frameworks</h4>
+          <ul class="pills"><li>Streamlit</li><li>React</li><li>Vite</li><li>SQLite</li><li>Google Apps Script</li><li>Git &amp; GitHub</li></ul>
+        </div>
+        <div>
+          <h4>Interests</h4>
+          <ul class="pills"><li>AI apps</li><li>UI design</li><li>Data visualization</li><li>Apps that do good</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section reveal contact">
+      <h2><span class="num">04</span> Let's connect</h2>
+      <p>Have a question, an idea, or just want to say hi? Reach out.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="https://github.com/Sreevenkat28" target="_blank" rel="noopener">GitHub</a>
+        <!-- ✏️ Add your email or other links, e.g.:
+        <a class="btn ghost" href="mailto:you@example.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/yourname">LinkedIn</a>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Sreevenkat Aditya Simisetty</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

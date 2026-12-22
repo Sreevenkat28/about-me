@@ -491,3 +491,5 @@ h2::after { content: " ✦"; color: var(--accent); font-size: .55em; vertical-al
   background: linear-gradient(180deg, var(--btn-top), var(--btn-bot));
 }
 @media (max-width: 760px) { .email-card { border-radius: 20px; } }
+
+.all-projects { display: flex; justify-content: center; margin-top: 2rem; }

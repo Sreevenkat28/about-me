@@ -115,6 +115,13 @@
       </div>
     </section>
 
+    <!-- SCROLL STATEMENT: words light up as you scroll -->
+    <section class="statement" id="statement" aria-label="Intro">
+      <div class="statement-sticky">
+        <p class="statement-text" id="statement-text">I'm a high school student who makes apps to help people, launches rockets, and plays cricket whenever I can.</p>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section id="about" class="section reveal">
       <h2>About me</h2>
@@ -164,32 +171,42 @@
       </div>
     </section>
 
-    <!-- LAUNCH DAY -->
-    <section id="launch-day" class="section reveal">
-      <h2>My first rocket launch</h2>
-      <p class="section-lede">
-        This was my first rocket launch ever, and it worked. The rocket is an
-        Alpha model rocket. The video goes from liftoff all the way to picking
-        it up afterward.
-      </p>
-      <div class="launch-media">
-        <figure class="media-card video-card">
+    <!-- LAUNCH DAY: pinned media, text steps scroll past -->
+    <section id="launch-day" class="story">
+      <div class="story-media" id="story-media">
+        <figure class="media-card story-layer is-active" data-step="0">
+          <img src="media/rocket-photo.jpg" alt="My Alpha model rocket standing upright before launch">
+        </figure>
+        <figure class="media-card story-layer" data-step="1">
           <video id="launch-video" src="media/rocket-launch.mp4" poster="media/rocket-poster.jpg"
                  muted loop playsinline preload="metadata" controls
                  controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
-          <figcaption>Launch day</figcaption>
         </figure>
-        <figure class="media-card photo-card">
-          <img src="media/rocket-photo.jpg" alt="My Alpha model rocket standing upright before launch" loading="lazy">
-          <figcaption>The rocket before launch</figcaption>
-        </figure>
+      </div>
+      <div class="story-steps">
+        <div class="step is-active" data-step="0" data-media="0">
+          <p class="step-kicker">My first rocket launch</p>
+          <h2>This is Alpha.</h2>
+          <p>An Alpha model rocket, ready to go before launch day.</p>
+        </div>
+        <div class="step" data-step="1" data-media="1">
+          <p class="step-kicker">Launch day</p>
+          <h2>Liftoff.</h2>
+          <p>The video goes from liftoff all the way to picking it up afterward.</p>
+        </div>
+        <div class="step" data-step="2" data-media="1">
+          <p class="step-kicker">The result</p>
+          <h2>It worked.</h2>
+          <p>This was my first rocket launch ever, and it was a success.</p>
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="section reveal">
+    <section id="projects" class="hscroll">
+      <div class="hscroll-sticky">
       <h2>Projects</h2>
-      <div class="cards">
+      <div class="cards hscroll-track" id="hscroll-track">
         <article class="card">
           <h3>MediCycle</h3>
           <p>
@@ -239,6 +256,7 @@
       </div>
       <div class="all-projects">
         <a class="text-link" href="https://github.com/Sreevenkat28?tab=repositories" target="_blank" rel="noopener">Everything else is on my GitHub ↗</a>
+      </div>
       </div>
     </section>
 

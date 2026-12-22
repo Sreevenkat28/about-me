@@ -64,16 +64,10 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
 });
 
-// ===== Launch video: always silent, plays when you scroll to it =====
+// ===== Launch video: always silent =====
 const launchVideo = $("launch-video");
 launchVideo.muted = true;
 launchVideo.addEventListener("volumechange", () => { if (!launchVideo.muted) launchVideo.muted = true; });
-if (!reduceMotion) {
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) launchVideo.play().catch(() => {});
-    else launchVideo.pause();
-  }, { threshold: 0.5 }).observe(launchVideo);
-}
 
 // ===== Menu & buttons: scroll to the right section =====
 // Streamlit shows this page inside a frame, where plain "#about" links can
@@ -306,3 +300,98 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 $("year").textContent = new Date().getFullYear();
+
+// =====================================================================
+// Scroll storytelling: everything below is driven by scroll position
+// =====================================================================
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+// --- Hero eases away as you scroll past it ---
+const heroText = document.querySelector(".hero-text");
+function updateHero() {
+  const p = clamp01(scrollY / (innerHeight * 0.8));
+  heroText.style.transform = `translateY(${-p * 50}px) scale(${1 - p * 0.05})`;
+  heroText.style.opacity = String(1 - p);
+  launch.style.transform = `translateY(${p * 70}px) scale(${1 - p * 0.06})`;
+  launch.style.opacity = String(1 - p * 0.85);
+}
+
+// --- Statement: words light up one by one ---
+const statement = $("statement");
+const statementText = $("statement-text");
+const highlight = new Set(["apps", "help", "people,", "rockets,", "cricket"]);
+statementText.innerHTML = statementText.textContent.trim().split(/\s+/)
+  .map((w) => `<span class="w${highlight.has(w) ? " hi" : ""}">${w}</span>`).join(" ");
+const words = [...statementText.querySelectorAll(".w")];
+function updateStatement() {
+  const r = statement.getBoundingClientRect();
+  const p = clamp01(-r.top / (r.height - innerHeight));
+  const lit = reduceMotion ? words.length : Math.round(clamp01(p * 1.25) * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+}
+
+// --- Launch story: the step nearest the middle of the screen picks the media ---
+const steps = [...document.querySelectorAll(".story .step")];
+const layers = [...document.querySelectorAll(".story-layer")];
+const story = $("launch-day");
+let activeStep = -1;
+function updateStory() {
+  const mid = innerHeight / 2;
+  let best = 0, bestDist = Infinity;
+  steps.forEach((st, i) => {
+    const r = st.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - mid);
+    if (d < bestDist) { bestDist = d; best = i; }
+  });
+  const sr = story.getBoundingClientRect();
+  const storyVisible = sr.top < innerHeight && sr.bottom > 0;
+  if (best !== activeStep) {
+    activeStep = best;
+    steps.forEach((st, i) => st.classList.toggle("is-active", i === best));
+    const media = steps[best].dataset.media;
+    layers.forEach((l) => {
+      l.classList.toggle("is-active", l.dataset.step === media);
+      l.classList.toggle("zoom", l.dataset.step === media && best === steps.length - 1);
+    });
+  }
+  const videoOn = storyVisible && steps[activeStep].dataset.media === "1";
+  if (videoOn && launchVideo.paused && !reduceMotion) launchVideo.play().catch(() => {});
+  if (!videoOn && !launchVideo.paused) launchVideo.pause();
+}
+
+// --- Projects: scrolling down slides the cards sideways (bigger screens) ---
+const hSection = $("projects");
+const hSticky = hSection.querySelector(".hscroll-sticky");
+const hTrack = $("hscroll-track");
+let hDistance = 0;
+function setupHScroll() {
+  const on = !reduceMotion && innerWidth > 760;
+  hSection.classList.toggle("is-pinned", on);
+  if (!on) { hSection.style.height = ""; hTrack.style.transform = ""; hDistance = 0; return; }
+  const pad = parseFloat(getComputedStyle(hSticky).paddingLeft) || 0;
+  hDistance = Math.max(0, hTrack.scrollWidth - innerWidth + pad * 2);
+  hSection.style.height = innerHeight + hDistance + "px";
+}
+function updateHScroll() {
+  if (!hDistance) return;
+  const p = clamp01(-hSection.getBoundingClientRect().top / hDistance);
+  hTrack.style.transform = `translateX(${-p * hDistance}px)`;
+}
+
+let ticking = false;
+function onStoryScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    if (!reduceMotion) updateHero();
+    updateStatement();
+    updateStory();
+    updateHScroll();
+  });
+}
+addEventListener("scroll", onStoryScroll, { passive: true });
+addEventListener("resize", () => { setupHScroll(); onStoryScroll(); onScroll(); });
+setupHScroll();
+onStoryScroll();
+addEventListener("load", () => { setupHScroll(); onStoryScroll(); }); // re-measure once fonts/images are in

@@ -83,7 +83,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
   background: var(--bg); color: var(--text);
-  line-height: 1.65; overflow-x: hidden;
+  line-height: 1.65; overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background .5s, color .5s;
 }
@@ -528,4 +528,86 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 @media (max-width: 760px) {
   .side-cards { grid-template-columns: 1fr; }
   .skills-list > div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* =====================================================================
+   Scroll storytelling (Apple-style): pinned panels driven by scroll
+   ===================================================================== */
+.hero-text, .launch { will-change: transform, opacity; }
+
+/* Big statement: words go from dim to bright as you scroll */
+.statement { height: 260vh; position: relative; }
+.statement-sticky {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; align-items: center; justify-content: center; padding: 0 1rem;
+}
+.statement-text {
+  max-width: 900px; text-align: left;
+  font: 700 clamp(2rem, 5.2vw, 4rem)/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  letter-spacing: -.03em;
+}
+.statement-text .w { color: hsl(var(--h) 15% 30%); transition: color .25s; }
+.statement-text .w.lit { color: var(--text); }
+.statement-text .w.hi.lit { color: var(--accent); }
+
+/* Launch story: media stays pinned while the text steps scroll by */
+.story {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  padding: 4rem 0;
+}
+.story-media {
+  position: sticky; top: 12vh; height: 76vh;
+  display: grid; place-items: center;
+}
+.story-layer {
+  grid-area: 1 / 1; height: 100%; max-height: 76vh; aspect-ratio: 9 / 16; max-width: 100%;
+  opacity: 0; transform: scale(.92) translateY(20px);
+  transition: opacity .6s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+.story-layer:first-child { aspect-ratio: 3 / 4; height: auto; width: min(100%, 420px); }
+.story-layer.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.story-layer.zoom { transform: scale(1.04); }
+.story-layer img, .story-layer video {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; background: #0b1020;
+}
+.story-layer:first-child img { aspect-ratio: 3 / 4; height: auto; }
+.story-steps { padding: 18vh 0 30vh; }
+.step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; opacity: .25; transition: opacity .5s; }
+.step.is-active { opacity: 1; }
+.step-kicker { color: var(--accent); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+.step h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 1rem; letter-spacing: -.04em; }
+.step p:last-child { color: var(--muted); font-size: 1.15rem; max-width: 26rem; }
+
+/* Projects: vertical scroll moves the cards sideways */
+.hscroll { position: relative; padding: 4rem 0; }
+.hscroll.is-pinned { padding: 0; }
+.hscroll.is-pinned .hscroll-sticky {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  width: 100vw; margin-left: calc(50% - 50vw);
+  padding: 0 calc(max(0px, (100vw - 1100px) / 2) + clamp(1.25rem, 5vw, 2rem));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hscroll.is-pinned .hscroll-track {
+  display: flex; gap: 1.5rem; width: max-content; will-change: transform;
+}
+.hscroll.is-pinned .hscroll-track .card { width: min(420px, 78vw); flex: none; min-height: 300px; }
+.hscroll.is-pinned .all-projects { justify-content: flex-start; }
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; gap: 0; }
+  .story-media { top: 120px; height: 52vh; z-index: 1; }
+  .story-layer { max-height: 52vh; }
+  .story-layer:first-child { width: auto; height: 100%; }
+  .story-layer:first-child img { height: 100%; }
+  .story-steps { position: relative; z-index: 2; padding: 4vh 0 20vh; }
+  .step { min-height: 70vh; justify-content: flex-end; }
+  .step > * { position: relative; }
+  .step { padding-bottom: 2rem; }
+  .step h2, .step p { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .statement { height: auto; }
+  .statement-sticky { position: static; height: auto; padding: 5rem 1rem; }
+  .statement-text .w { color: var(--text); }
 }

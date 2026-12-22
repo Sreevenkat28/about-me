@@ -1,22 +1,22 @@
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+
 // ===== Dark mode: remember the choice, default to the system setting =====
 const root = document.documentElement;
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
-const saved = store.get("theme");
-if (saved) root.dataset.theme = saved;
-else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
-else root.dataset.theme = "light";
+root.dataset.theme = store.get("theme") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-document.getElementById("theme-toggle").addEventListener("click", () => {
+$("theme-toggle").addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
   store.set("theme", next);
 });
 
 // ===== Stars for dark mode =====
-const starBox = document.getElementById("stars");
 for (let i = 0; i < 120; i++) {
   const s = document.createElement("span");
   const size = Math.random() * 2 + 0.6;
@@ -24,16 +24,60 @@ for (let i = 0; i < 120; i++) {
   s.style.cssText =
     `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;` +
     `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
-  starBox.appendChild(s);
+  $("stars").appendChild(s);
 }
 
-// ===== Rocket launch =====
-const launch = document.getElementById("launch");
-const countdown = document.getElementById("countdown");
-const smoke = document.getElementById("smoke");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ===== Menu & buttons: scroll to the right section =====
+// Streamlit shows this page inside a frame, where plain "#about" links can
+// load the wrong page. So every in-page link is handled here instead.
+const nav = $("nav");
+function scrollToId(id) {
+  const target = id && id !== "top" ? document.getElementById(id) : null;
+  const top = target
+    ? target.getBoundingClientRect().top + scrollY - nav.offsetHeight - 24
+    : 0;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+}
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  scrollToId(link.getAttribute("href").slice(1));
+});
+$("to-top").addEventListener("click", () => scrollToId("top"));
+
+// Highlight the menu item for the section you're looking at
+const navLinks = [...nav.querySelectorAll("nav a")];
+const sections = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1)));
+const navRow = nav.querySelector("nav");
+let lastActive = null;
+function updateActiveLink() {
+  const line = nav.offsetHeight + 80;
+  let current = -1;
+  sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= line) current = i; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+  if (current === lastActive) return;
+  lastActive = current;
+  navLinks.forEach((a, i) => a.classList.toggle("active", i === current));
+  const active = navLinks[current];
+  if (active && navRow.scrollWidth > navRow.clientWidth) { // phones: keep it visible in the swipe row
+    navRow.scrollTo({ left: active.offsetLeft - navRow.offsetLeft - 16, behavior: "smooth" });
+  }
+}
+
+// ===== Rocket launch from the pad =====
+const launch = $("launch");
+const countdown = $("countdown");
+const smoke = $("smoke");
+const flyer = $("flyer");
+const trail = $("trail");
+const altRocket = $("alt-rocket");
 let timers = [];
 let smokeTimer = null;
+let flightFrame = null;
+
+// The flying rocket is a copy of the one on the pad
+flyer.appendChild(launch.querySelector(".rocket-shake").cloneNode(true));
 
 function puff() {
   const p = document.createElement("span");
@@ -47,20 +91,25 @@ function puff() {
   p.addEventListener("animationend", () => p.remove());
 }
 
-function runLaunch() {
+function resetLaunch() {
   timers.forEach(clearTimeout);
   timers = [];
   clearInterval(smokeTimer);
+  cancelAnimationFrame(flightFrame);
   smoke.innerHTML = "";
-  launch.classList.remove("ignite", "liftoff", "cruise");
+  trail.innerHTML = "";
+  flyer.classList.remove("on");
+  launch.classList.remove("ignite", "liftoff", "away", "done");
   countdown.classList.remove("go");
+}
 
+function runLaunch() {
+  resetLaunch();
   if (reduceMotion) {
-    launch.classList.add("liftoff", "cruise");
+    launch.classList.add("away", "done");
     countdown.textContent = "In orbit 🛰️";
     return;
   }
-
   void launch.offsetWidth; // restart CSS animations
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
 
@@ -76,38 +125,136 @@ function runLaunch() {
     countdown.classList.add("go");
     launch.classList.add("liftoff");
   });
-  at(3600, () => clearInterval(smokeTimer));
-  at(5600, () => {
-    launch.classList.add("cruise");
-    countdown.textContent = "In flight ✨";
-  });
+  at(3200, () => clearInterval(smokeTimer));
+  at(3950, startFlight); // hand over to the rocket that flies around the page
+}
+$("relaunch").addEventListener("click", runLaunch);
+
+// ===== The rocket flies around the page, then docks in the side tracker =====
+function catmullRom(pts, u) {
+  const n = pts.length - 1;
+  const seg = Math.min(n - 1, Math.floor(u * n));
+  const t = u * n - seg;
+  const p0 = pts[Math.max(0, seg - 1)], p1 = pts[seg], p2 = pts[seg + 1], p3 = pts[Math.min(n, seg + 2)];
+  const f = (a, b, c, d) =>
+    0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+  return [f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])];
 }
 
-document.getElementById("relaunch").addEventListener("click", runLaunch);
+function dockPoint() {
+  const r = altRocket.getBoundingClientRect();
+  return r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, -120]; // no tracker on phones: fly off the top
+}
+
+function startFlight() {
+  const pad = launch.querySelector(".rocket-move").getBoundingClientRect();
+  const w = pad.width, h = pad.height;
+  const sx = pad.left + w / 2, sy = pad.top + h / 2;
+  const W = innerWidth, H = innerHeight;
+
+  launch.classList.add("away");
+  countdown.textContent = "Exploring the site ✨";
+  flyer.style.width = w + "px";
+  flyer.classList.add("on");
+
+  // A loop around the screen
+  const pts = [
+    [sx, sy],
+    [sx, Math.max(H * 0.14, sy - H * 0.35)],
+    [W * 0.5, H * 0.12],
+    [W * 0.14, H * 0.3],
+    [W * 0.2, H * 0.74],
+    [W * 0.55, H * 0.84],
+    [W * 0.84, H * 0.6],
+    [W * 0.68, H * 0.28],
+    dockPoint(),
+  ];
+
+  // Measure the path so the rocket moves at an even speed
+  const samples = [];
+  let total = 0, prev = catmullRom(pts, 0);
+  for (let i = 0; i <= 400; i++) {
+    const u = i / 400, p = catmullRom(pts, u);
+    total += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+    samples.push([total, u]);
+    prev = p;
+  }
+  const uAt = (dist) => {
+    let lo = 0, hi = samples.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (samples[mid][0] < dist) lo = mid + 1; else hi = mid; }
+    return samples[lo][1];
+  };
+
+  const duration = 8000;
+  const start = performance.now();
+  let angle = 0, frame = 0;
+
+  function step(now) {
+    const p = Math.min(1, (now - start) / duration);
+    pts[pts.length - 1] = dockPoint(); // follow the tracker if the page scrolls
+    const eased = 1 - Math.pow(1 - p, 1.7); // fast start, gentle arrival
+    const u = uAt(eased * total);
+    const [x, y] = catmullRom(pts, u);
+    const [x2, y2] = catmullRom(pts, Math.min(1, u + 0.004));
+    if (Math.hypot(x2 - x, y2 - y) > 0.5) {
+      const target = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 90;
+      angle += ((((target - angle) % 360) + 540) % 360 - 180) * 0.2; // turn smoothly
+    }
+    const scale = p < 0.12 ? 1 - (p / 0.12) * 0.4 : p > 0.86 ? 0.6 - ((p - 0.86) / 0.14) * 0.45 : 0.6;
+    flyer.style.opacity = p > 0.94 ? String(1 - (p - 0.94) / 0.06) : "1";
+    flyer.style.transform =
+      `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${angle}deg) scale(${scale})`;
+
+    // Exhaust trail behind the engine
+    const rad = (angle * Math.PI) / 180;
+    const back = (h / 2) * scale + 6;
+    const ex = x - Math.sin(rad) * back, ey = y + Math.cos(rad) * back;
+    if (p < 0.95) {
+      const s = document.createElement("span");
+      s.className = frame % 3 === 0 ? "spark smoke-dot" : "spark";
+      s.style.transform = `translate(${ex}px, ${ey}px)`;
+      trail.appendChild(s);
+      s.addEventListener("animationend", () => s.remove());
+    }
+    frame++;
+
+    if (p < 1) {
+      flightFrame = requestAnimationFrame(step);
+    } else {
+      flyer.classList.remove("on");
+      launch.classList.add("done");
+      countdown.textContent = "Docked 🛰️";
+      altRocket.classList.remove("docked");
+      void altRocket.offsetWidth;
+      altRocket.classList.add("docked");
+    }
+  }
+  flightFrame = requestAnimationFrame(step);
+}
+
 runLaunch();
 
-// ===== Altimeter: rocket climbs as you scroll =====
-const altFill = document.getElementById("alt-fill");
-const altRocket = document.getElementById("alt-rocket");
-function updateAltimeter() {
+// ===== Side tracker: rocket climbs as you scroll =====
+const altFill = $("alt-fill");
+const toTop = $("to-top");
+function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   const pct = max > 0 ? Math.min(100, (scrollY / max) * 100) : 0;
   altFill.style.height = pct + "%";
   altRocket.style.bottom = pct + "%";
+  toTop.classList.toggle("show", scrollY > innerHeight * 0.6);
+  updateActiveLink();
 }
-addEventListener("scroll", updateAltimeter, { passive: true });
-addEventListener("resize", updateAltimeter);
-updateAltimeter();
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
 
 // ===== Fade sections in as they scroll into view =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add("visible");
-      observer.unobserve(e.target);
-    }
+    if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-document.getElementById("year").textContent = new Date().getFullYear();
+$("year").textContent = new Date().getFullYear();

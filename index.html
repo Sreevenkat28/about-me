@@ -24,9 +24,13 @@
     <div class="alt-rocket" id="alt-rocket">🚀</div>
   </div>
 
-  <header class="nav">
+  <!-- The rocket flies around the page after liftoff -->
+  <div id="trail" aria-hidden="true"></div>
+  <div id="flyer" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
     <a href="#top" class="logo"><span class="logo-dot"></span>Sreevenkat</a>
-    <nav>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#interests">Interests</a>
       <a href="#projects">Projects</a>
@@ -76,12 +80,12 @@
                   <stop offset="1" stop-color="#cfd8e8"/>
                 </linearGradient>
                 <linearGradient id="nose" x1="0" x2="1">
-                  <stop offset="0" stop-color="#3b82f6"/>
-                  <stop offset="1" stop-color="#1e40af"/>
+                  <stop offset="0" style="stop-color:var(--rocket-1)"/>
+                  <stop offset="1" style="stop-color:var(--rocket-2)"/>
                 </linearGradient>
                 <linearGradient id="fin" x1="0" x2="1">
-                  <stop offset="0" stop-color="#60a5fa"/>
-                  <stop offset="1" stop-color="#2563eb"/>
+                  <stop offset="0" style="stop-color:var(--rocket-3)"/>
+                  <stop offset="1" style="stop-color:var(--rocket-4)"/>
                 </linearGradient>
                 <radialGradient id="glass" cx=".35" cy=".35">
                   <stop offset="0" stop-color="#b8f3ff"/>
@@ -96,8 +100,8 @@
               <!-- nose cone -->
               <path d="M60 8 C76 26 84 46 87 66 L33 66 C36 46 44 26 60 8 Z" fill="url(#nose)"/>
               <!-- stripes -->
-              <rect x="30" y="168" width="60" height="8" fill="#2563eb"/>
-              <rect x="30" y="180" width="60" height="4" fill="#93c5fd"/>
+              <rect x="30" y="168" width="60" height="8" style="fill:var(--rocket-4)"/>
+              <rect x="30" y="180" width="60" height="4" style="fill:var(--rocket-5)"/>
               <!-- window -->
               <circle cx="60" cy="108" r="17" fill="#ffffff" stroke="#b5c0d4" stroke-width="2"/>
               <circle cx="60" cy="108" r="12" fill="url(#glass)"/>
@@ -293,6 +297,8 @@
   <footer>
     <p>© <span id="year"></span> Sreevenkat Aditya Simisetty · Built with code and curiosity 🚀</p>
   </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
 
   <script src="script.js"></script>
 </body>

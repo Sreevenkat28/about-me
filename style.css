@@ -536,7 +536,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 .hero-text, .launch { will-change: transform, opacity; }
 
 /* Big statement: words go from dim to bright as you scroll */
-.statement { height: 260vh; position: relative; }
+.statement { height: 200vh; position: relative; }
 .statement-sticky {
   position: sticky; top: 0; height: 100vh;
   display: flex; align-items: center; justify-content: center; padding: 0 1rem;

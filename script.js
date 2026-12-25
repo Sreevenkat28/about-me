@@ -319,7 +319,7 @@ function updateHero() {
 // --- Statement: words light up one by one ---
 const statement = $("statement");
 const statementText = $("statement-text");
-const highlight = new Set(["apps", "help", "people,", "rockets,", "cricket"]);
+const highlight = new Set(["AI,", "rocketry,", "cricket."]);
 statementText.innerHTML = statementText.textContent.trim().split(/\s+/)
   .map((w) => `<span class="w${highlight.has(w) ? " hi" : ""}">${w}</span>`).join(" ");
 const words = [...statementText.querySelectorAll(".w")];

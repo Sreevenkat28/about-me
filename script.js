@@ -67,7 +67,7 @@ copyBtn.addEventListener("click", async () => {
 // ===== Contact form =====
 // Paste the Google Apps Script web app URL here (setup steps: apps_script/Code.gs).
 // While it's empty, the form opens a filled-in Gmail message instead.
-const CONTACT_URL = "";
+const CONTACT_URL = "https://script.google.com/macros/s/AKfycbzrl7RseYB892Bf6r3QHQk3232DbxZj-iTyzgrSQzL_Etznq1BWgyf4_Cs5iuhhq02M/exec";
 const contactForm = $("contact-form");
 const contactSend = $("contact-send");
 const contactStatus = $("contact-status");

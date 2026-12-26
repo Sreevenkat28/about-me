@@ -64,6 +64,42 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
 });
 
+// ===== Contact form =====
+// Paste the Google Apps Script web app URL here (setup steps: apps_script/Code.gs).
+// While it's empty, the form opens a filled-in Gmail message instead.
+const CONTACT_URL = "";
+const contactForm = $("contact-form");
+const contactSend = $("contact-send");
+const contactStatus = $("contact-status");
+contactForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(contactForm));
+  if (!CONTACT_URL) {
+    const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(copyBtn.dataset.email) +
+      "&su=" + encodeURIComponent(`Website message from ${data.name}`) +
+      "&body=" + encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
+    window.open(url, "_blank", "noopener");
+    contactStatus.textContent = "Your message is ready in Gmail. Press Send there to finish.";
+    return;
+  }
+  contactSend.disabled = true;
+  contactSend.textContent = "Sending...";
+  contactStatus.textContent = "";
+  try {
+    // Sent as plain text because Apps Script can't answer CORS preflight requests
+    const res = await fetch(CONTACT_URL, { method: "POST", body: JSON.stringify(data) });
+    const result = await res.json();
+    if (!result.ok) throw new Error(result.error);
+    contactForm.reset();
+    contactStatus.textContent = "Thanks, I got your message.";
+  } catch {
+    contactStatus.textContent = "That didn't send. Please try again, or use the email address below.";
+  }
+  contactSend.disabled = false;
+  contactSend.textContent = "Send message";
+});
+
 // ===== Launch video: always silent =====
 const launchVideo = $("launch-video");
 launchVideo.muted = true;

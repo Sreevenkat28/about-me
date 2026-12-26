@@ -282,7 +282,23 @@
           <circle cx="560" cy="90" r="3"/><circle cx="260" cy="200" r="3"/><circle cx="360" cy="180" r="4"/>
         </g>
       </svg>
-      <p>The best way to reach me is email.</p>
+      <p>Send me a message here, or email me directly.</p>
+      <form class="contact-form" id="contact-form">
+        <div class="form-row">
+          <label>Name
+            <input name="name" type="text" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" maxlength="200" required>
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" rows="5" maxlength="4000" required></textarea>
+        </label>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="contact-send" type="submit">Send message</button>
+        <p class="form-status" id="contact-status" role="status"></p>
+      </form>
       <div class="email-card">
         <a class="email-address" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=simisetty.sreevenkat@gmail.com" target="_blank" rel="noopener">simisetty.sreevenkat@gmail.com</a>
         <button class="copy-btn" id="copy-email" type="button" data-email="simisetty.sreevenkat@gmail.com">Copy</button>

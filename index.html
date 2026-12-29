@@ -211,9 +211,9 @@
             get to charities instead of being thrown out.
           </p>
           <p>
-            When I'm not coding, I'm usually reading about rockets, mostly how
-            the engines work. I launched my first model rocket recently, and
-            there's a video of it further down.
+            When I'm not coding, I'm usually learning more about rocketry. I
+            also like to read books. I launched my first model rocket recently,
+            and there's a video of it further down.
           </p>
           <p>And I play cricket whenever I get the chance.</p>
         </div>
@@ -283,10 +283,15 @@
     <!-- CARGO HOLD -->
     <div class="room" data-room="cargo">
     <!-- PROJECTS -->
-    <section id="projects" class="hscroll">
-      <div class="hscroll-sticky">
-      <h2>Projects</h2>
-      <div class="cards hscroll-track" id="hscroll-track">
+    <section id="projects" class="section reveal">
+      <div class="projects-head">
+        <h2>Projects</h2>
+        <div class="row-arrows">
+          <button type="button" id="projects-prev" aria-label="Previous projects">←</button>
+          <button type="button" id="projects-next" aria-label="More projects">→</button>
+        </div>
+      </div>
+      <div class="cards project-row" id="project-row" tabindex="0" role="region" aria-label="Projects, scroll sideways">
         <article class="card">
           <h3>MediCycle</h3>
           <p>
@@ -336,7 +341,6 @@
       </div>
       <div class="all-projects">
         <a class="text-link" href="https://github.com/Sreevenkat28?tab=repositories" target="_blank" rel="noopener">Everything else is on my GitHub ↗</a>
-      </div>
       </div>
     </section>
 

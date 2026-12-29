@@ -188,24 +188,22 @@ function updateStory() {
   if (!videoOn && !launchVideo.paused) launchVideo.pause();
 }
 
-// --- Projects: scrolling down slides the cards sideways (bigger screens) ---
-const hSection = $("projects");
-const hSticky = hSection.querySelector(".hscroll-sticky");
-const hTrack = $("hscroll-track");
-let hDistance = 0;
-function setupHScroll() {
-  const on = !reduceMotion && innerWidth > 760;
-  hSection.classList.toggle("is-pinned", on);
-  if (!on) { hSection.style.height = ""; hTrack.style.transform = ""; hDistance = 0; return; }
-  const pad = parseFloat(getComputedStyle(hSticky).paddingLeft) || 0;
-  hDistance = Math.max(0, hTrack.scrollWidth - innerWidth + pad * 2);
-  hSection.style.height = innerHeight + hDistance + "px";
+// --- Projects: swipe, scroll sideways or use the arrows; scrolling down just moves on ---
+const projectRow = $("project-row");
+const prevBtn = $("projects-prev");
+const nextBtn = $("projects-next");
+function updateArrows() {
+  const max = projectRow.scrollWidth - projectRow.clientWidth;
+  prevBtn.disabled = projectRow.scrollLeft <= 4;
+  nextBtn.disabled = projectRow.scrollLeft >= max - 4;
 }
-function updateHScroll() {
-  if (!hDistance) return;
-  const p = clamp01(-hSection.getBoundingClientRect().top / hDistance);
-  hTrack.style.transform = `translateX(${-p * hDistance}px)`;
+function moveProjects(dir) {
+  const [a, b] = projectRow.children;
+  projectRow.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: reduceMotion ? "auto" : "smooth" });
 }
+prevBtn.addEventListener("click", () => moveProjects(-1));
+nextBtn.addEventListener("click", () => moveProjects(1));
+projectRow.addEventListener("scroll", updateArrows, { passive: true });
 
 let ticking = false;
 function onStoryScroll() {
@@ -216,11 +214,9 @@ function onStoryScroll() {
     if (!reduceMotion) updateHero();
     updateStatement();
     updateStory();
-    updateHScroll();
   });
 }
 addEventListener("scroll", onStoryScroll, { passive: true });
-setupHScroll();
 onStoryScroll();
 
 // =====================================================================
@@ -357,7 +353,7 @@ function followScroll() {
 const wakeCamera = () => { if (!camFrame) camFrame = requestAnimationFrame(followScroll); };
 
 function measure() {
-  setupHScroll();
+  updateArrows();
   buildCamera();
   shown = "";
   onStoryScroll();

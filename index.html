@@ -50,12 +50,13 @@
         <radialGradient id="gEarth" cx=".5" cy="0" r=".9">
           <stop offset="0" stop-color="#7cc0ff"/><stop offset=".5" stop-color="#2c6fd0"/><stop offset="1" stop-color="#0c2458"/>
         </radialGradient>
-        <clipPath id="hullClip"><path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z"/></clipPath>
+        <clipPath id="hullClip"><path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z"/></clipPath>
         <clipPath id="windowClip"><path d="M-150 372 H150 L226 572 H-226 Z"/></clipPath>
       </defs>
 
       <g id="ship-body">
         <!-- Engine flame and nozzle -->
+        <g transform="translate(0 420)">
         <g class="flames">
           <path d="M-172 2694 Q-150 2960 0 3260 Q150 2960 172 2694 Z" fill="url(#gFlame)"/>
           <path d="M-84 2694 Q-70 2850 0 3010 Q70 2850 84 2694 Z" fill="url(#gCore)"/>
@@ -63,10 +64,12 @@
         <path d="M-60 2320 H60 L52 2400 Q80 2560 186 2700 H-186 Q-80 2560 -52 2400 Z" fill="url(#gMetal)"/>
         <path d="M-66 2470 H66 M-98 2550 H98 M-140 2630 H140" class="s-ring"/>
 
+        </g>
+
         <!-- Inside of the ship -->
         <g id="inside">
           <g clip-path="url(#hullClip)">
-            <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
 
             <!-- Cockpit -->
             <rect x="-330" y="180" width="660" height="520" fill="url(#gWall)"/>
@@ -84,7 +87,20 @@
             <circle cx="-190" cy="664" r="4" class="s-warm"/><circle cx="-170" cy="664" r="4" class="s-lit"/><circle cx="-150" cy="664" r="4" class="s-lit"/><circle cx="-130" cy="664" r="4" class="s-lit"/><circle cx="-110" cy="664" r="4" class="s-warm"/><circle cx="-90" cy="664" r="4" class="s-lit"/><circle cx="-70" cy="664" r="4" class="s-lit"/><circle cx="-50" cy="664" r="4" class="s-lit"/><circle cx="-30" cy="664" r="4" class="s-warm"/><circle cx="-10" cy="664" r="4" class="s-lit"/><circle cx="10" cy="664" r="4" class="s-lit"/><circle cx="30" cy="664" r="4" class="s-lit"/><circle cx="50" cy="664" r="4" class="s-warm"/><circle cx="70" cy="664" r="4" class="s-lit"/><circle cx="90" cy="664" r="4" class="s-lit"/><circle cx="110" cy="664" r="4" class="s-lit"/><circle cx="130" cy="664" r="4" class="s-warm"/><circle cx="150" cy="664" r="4" class="s-lit"/><circle cx="170" cy="664" r="4" class="s-lit"/><circle cx="190" cy="664" r="4" class="s-lit"/>
             <path d="M-150 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z M62 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z" class="s-seat"/>
 
-            <path d="M-240 740 V1980" class="s-rib"/><path d="M-120 740 V1980" class="s-rib"/><path d="M0 740 V1980" class="s-rib"/><path d="M120 740 V1980" class="s-rib"/><path d="M240 740 V1980" class="s-rib"/>
+            <path d="M-240 740 V2400" class="s-rib"/><path d="M-120 740 V2400" class="s-rib"/><path d="M0 740 V2400" class="s-rib"/><path d="M120 740 V2400" class="s-rib"/><path d="M240 740 V2400" class="s-rib"/>
+            <!-- Crew cabin -->
+            <rect x="-150" y="764" width="300" height="7" rx="3.5" class="s-lamp"/>
+            <clipPath id="portClip"><circle cx="0" cy="915" r="96"/></clipPath>
+            <g clip-path="url(#portClip)">
+              <rect x="-100" y="815" width="200" height="200" fill="#030714"/><g fill="#fff"><circle cx="36" cy="926" r="2.2"/><circle cx="-6" cy="843" r="1"/><circle cx="68" cy="997" r="1"/><circle cx="38" cy="852" r="2.2"/><circle cx="-6" cy="916" r="1"/><circle cx="-67" cy="854" r="1.6"/><circle cx="54" cy="929" r="2.2"/><circle cx="-74" cy="868" r="1.6"/><circle cx="5" cy="856" r="2.2"/><circle cx="36" cy="854" r="1.6"/><circle cx="-78" cy="962" r="2.2"/><circle cx="-82" cy="994" r="2.2"/><circle cx="12" cy="932" r="2.2"/><circle cx="-82" cy="990" r="1"/><circle cx="-65" cy="858" r="2.2"/><circle cx="-56" cy="900" r="1.6"/><circle cx="-1" cy="934" r="2.2"/><circle cx="63" cy="952" r="1.6"/><circle cx="33" cy="973" r="1"/><circle cx="47" cy="966" r="1"/><circle cx="-6" cy="988" r="1"/><circle cx="38" cy="840" r="1"/><circle cx="-57" cy="962" r="2.2"/><circle cx="83" cy="959" r="1.6"/></g>
+              <circle cx="58" cy="985" r="62" fill="url(#gEarth)"/>
+            </g>
+            <circle cx="0" cy="915" r="96" class="s-frame"/>
+            <rect x="-306" y="800" width="130" height="312" rx="6" class="s-shelf"/><rect x="-296" y="825" width="17" height="65" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 44% 50%)"/><rect x="-277" y="837" width="11" height="53" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 45% 54%)"/><rect x="-264" y="839" width="11" height="51" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 39% 38%)"/><rect x="-251" y="825" width="9" height="65" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 49% 46%)"/><rect x="-240" y="822" width="17" height="68" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 50% 39%)"/><rect x="-221" y="826" width="9" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 31% 35%)"/><rect x="-210" y="835" width="11" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 30% 58%)"/><rect x="-197" y="832" width="17" height="58" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 48% 60%)"/><rect x="-302" y="890" width="122" height="6" class="s-rail"/><rect x="-296" y="916" width="11" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 50% 43%)"/><rect x="-283" y="932" width="17" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 44% 54%)"/><rect x="-264" y="919" width="14" height="61" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 59% 60%)"/><rect x="-248" y="924" width="9" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 54% 41%)"/><rect x="-237" y="932" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 48% 58%)"/><rect x="-221" y="920" width="9" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 57% 43%)"/><rect x="-210" y="930" width="17" height="50" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 57% 55%)"/><rect x="-302" y="980" width="122" height="6" class="s-rail"/><rect x="-296" y="1016" width="9" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 59% 35%)"/><rect x="-285" y="1010" width="17" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 43% 36%)"/><rect x="-266" y="1014" width="11" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 32% 43%)"/><rect x="-253" y="1022" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 54% 37%)"/><rect x="-237" y="1015" width="11" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 30% 35%)"/><rect x="-224" y="1007" width="17" height="63" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 51% 51%)"/><rect x="-205" y="1008" width="11" height="62" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 36% 57%)"/><rect x="-302" y="1070" width="122" height="6" class="s-rail"/><rect x="176" y="800" width="130" height="312" rx="6" class="s-shelf"/><rect x="186" y="829" width="11" height="61" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 33% 46%)"/><rect x="199" y="836" width="17" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 38% 61%)"/><rect x="218" y="842" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 35% 46%)"/><rect x="234" y="841" width="9" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 36% 48%)"/><rect x="245" y="842" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 40% 60%)"/><rect x="261" y="830" width="14" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 32% 36%)"/><rect x="277" y="824" width="11" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 30% 53%)"/><rect x="180" y="890" width="122" height="6" class="s-rail"/><rect x="186" y="921" width="14" height="59" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 44% 38%)"/><rect x="202" y="914" width="17" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 57% 46%)"/><rect x="221" y="912" width="11" height="68" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 39% 41%)"/><rect x="234" y="926" width="11" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 53% 54%)"/><rect x="247" y="920" width="11" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 49% 36%)"/><rect x="260" y="931" width="17" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 33% 35%)"/><rect x="279" y="925" width="14" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 38% 47%)"/><rect x="180" y="980" width="122" height="6" class="s-rail"/><rect x="186" y="1013" width="17" height="57" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 35% 57%)"/><rect x="205" y="1018" width="9" height="52" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 45% 51%)"/><rect x="216" y="1014" width="9" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 59% 40%)"/><rect x="227" y="1020" width="9" height="50" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 43% 48%)"/><rect x="238" y="1021" width="11" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 35% 43%)"/><rect x="251" y="1006" width="14" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 34% 36%)"/><rect x="267" y="1018" width="14" height="52" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 40% 55%)"/><rect x="283" y="1004" width="11" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 59% 34%)"/><rect x="180" y="1070" width="122" height="6" class="s-rail"/>
+            <path d="M-130 1112 V1062 q0 -14 14 -14 H116 q14 0 14 14 V1112 Z" class="s-seat"/>
+            <rect x="-118" y="1034" width="70" height="26" rx="11" class="s-crate"/>
+
+            <g transform="translate(0 420)">
             <!-- Payload bay -->
             <rect x="-150" y="764" width="300" height="7" rx="3.5" class="s-lamp"/><path d="M-150 771 L-270 994 H270 L150 771 Z" fill="url(#gBeam)"/>
             <ellipse cx="0" cy="1098" rx="150" ry="16" class="s-stand"/>
@@ -112,47 +128,49 @@
             <path d="M-74 2160 H74 M-74 2210 H74 M-74 2260 H74" class="s-ring"/>
             <circle cx="0" cy="2186" r="17" class="s-warm"/>
 
+            </g>
+
             <!-- Decks -->
-            <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 2010 H320" class="s-deck"/>
-            <path d="M-320 706 H320 M-320 1126 H320 M-320 1546 H320 M-320 1996 H320" class="s-deck-light"/>
+            <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 1980 H320 M-320 2430 H320" class="s-deck"/>
+            <path d="M-320 706 H320 M-320 1126 H320 M-320 1546 H320 M-320 1966 H320 M-320 2416 H320" class="s-deck-light"/>
           </g>
-          <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
         </g>
 
         <!-- Outer shell: two halves that slide apart -->
         <g id="skin">
           <g id="skin-l">
-            <path d="M-318 1760 L-560 2250 V2480 L-290 2290 Z" fill="url(#gPaint)"/>
-            <path d="M0 0 C-150 160 -320 360 -320 640 V2200 L-260 2330 H0 Z" fill="url(#gHull)"/>
+            <path transform="translate(0 420)" d="M-318 1760 L-560 2250 V2480 L-290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C-150 160 -320 360 -320 640 V2620 L-260 2750 H0 Z" fill="url(#gHull)"/>
             <path d="M0 0 C-75 80 -155 170 -216 275 Q-108 306 0 306 Z" fill="url(#gPaint)"/>
-            <path d="M-320 1900 H0 V1960 H-320 Z M-320 1984 H0 V2000 H-320 Z" fill="url(#gPaint)"/>
-            <path d="M-320 720 H0 M-320 1140 H0 M-320 1560 H0 M-320 2100 H0 M-190 720 V1140 M-190 1560 V1900" class="s-seam"/>
+            <path transform="translate(0 420)" d="M-320 1900 H0 V1960 H-320 Z M-320 1984 H0 V2000 H-320 Z" fill="url(#gPaint)"/>
+            <path d="M-320 720 H0 M-320 1140 H0 M-320 1560 H0 M-320 1980 H0 M-320 2520 H0 M-190 720 V1140 M-190 1980 V2320" class="s-seam"/>
           </g>
           <g id="skin-r">
-            <path d="M318 1760 L560 2250 V2480 L290 2290 Z" fill="url(#gPaint)"/>
-            <path d="M0 0 C150 160 320 360 320 640 V2200 L260 2330 H0 Z" fill="url(#gHull)"/>
+            <path transform="translate(0 420)" d="M318 1760 L560 2250 V2480 L290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C150 160 320 360 320 640 V2620 L260 2750 H0 Z" fill="url(#gHull)"/>
             <path d="M0 0 C75 80 155 170 216 275 Q108 306 0 306 Z" fill="url(#gPaint)"/>
-            <path d="M320 1900 H0 V1960 H320 Z M320 1984 H0 V2000 H320 Z" fill="url(#gPaint)"/>
-            <path d="M320 720 H0 M320 1140 H0 M320 1560 H0 M320 2100 H0 M190 720 V1140 M190 1560 V1900" class="s-seam"/>
+            <path transform="translate(0 420)" d="M320 1900 H0 V1960 H320 Z M320 1984 H0 V2000 H320 Z" fill="url(#gPaint)"/>
+            <path d="M320 720 H0 M320 1140 H0 M320 1560 H0 M320 1980 H0 M320 2520 H0 M190 720 V1140 M190 1980 V2320" class="s-seam"/>
           </g>
           <g id="skin-front">
             <path d="M-120 400 H120 L172 540 H-172 Z" class="s-glass"/>
             <path d="M-42 400 L-58 540 M42 400 L58 540" class="s-glass-bar"/>
-            <circle cx="0" cy="850" r="58" class="s-glass"/>
-            <path d="M0 1710 V2420" class="s-fin-front"/>
-            <text transform="translate(30 1650) rotate(-90)" class="s-name">SREEVENKAT</text>
+            <circle cx="0" cy="850" r="58" class="s-glass"/><circle cx="0" cy="1180" r="58" class="s-glass"/>
+            <path d="M0 2130 V2840" class="s-fin-front"/>
+            <text transform="translate(30 2070) rotate(-90)" class="s-name">SREEVENKAT</text>
           </g>
         </g>
-        <g id="deck-labels"><a href="#about" tabindex="-1" class="deck-label"><rect x="330" y="440" width="560" height="140" fill="transparent"/><path d="M300 510 H410"/><circle cx="300" cy="510" r="9"/><text x="430" y="508" class="dl-name">Cockpit</text><text x="430" y="560" class="dl-sub">About me</text></a><a href="#launch-day" tabindex="-1" class="deck-label"><rect x="330" y="860" width="560" height="140" fill="transparent"/><path d="M300 930 H410"/><circle cx="300" cy="930" r="9"/><text x="430" y="928" class="dl-name">Payload bay</text><text x="430" y="980" class="dl-sub">My rocket launch</text></a><a href="#projects" tabindex="-1" class="deck-label"><rect x="330" y="1280" width="560" height="140" fill="transparent"/><path d="M300 1350 H410"/><circle cx="300" cy="1350" r="9"/><text x="430" y="1348" class="dl-name">Cargo hold</text><text x="430" y="1400" class="dl-sub">Projects</text></a><a href="#skills" tabindex="-1" class="deck-label"><rect x="330" y="1710" width="560" height="140" fill="transparent"/><path d="M300 1780 H410"/><circle cx="300" cy="1780" r="9"/><text x="430" y="1778" class="dl-name">Fuel tanks</text><text x="430" y="1830" class="dl-sub">What I use</text></a><a href="#contact" tabindex="-1" class="deck-label"><rect x="330" y="2120" width="560" height="140" fill="transparent"/><path d="M300 2190 H410"/><circle cx="300" cy="2190" r="9"/><text x="430" y="2188" class="dl-name">Engine room</text><text x="430" y="2240" class="dl-sub">Contact</text></a></g>
+        <g id="deck-labels"><a href="#about" tabindex="-1" class="deck-label"><rect x="330" y="440" width="560" height="140" fill="transparent"/><path d="M300 510 H410"/><circle cx="300" cy="510" r="9"/><text x="430" y="508" class="dl-name">Cockpit</text><text x="430" y="560" class="dl-sub">About me</text></a><a href="#books" tabindex="-1" class="deck-label"><rect x="330" y="860" width="560" height="140" fill="transparent"/><path d="M300 930 H410"/><circle cx="300" cy="930" r="9"/><text x="430" y="928" class="dl-name">Crew cabin</text><text x="430" y="980" class="dl-sub">Books I have read</text></a><a href="#launch-day" tabindex="-1" class="deck-label"><rect x="330" y="1280" width="560" height="140" fill="transparent"/><path d="M300 1350 H410"/><circle cx="300" cy="1350" r="9"/><text x="430" y="1348" class="dl-name">Payload bay</text><text x="430" y="1400" class="dl-sub">My rocket launch</text></a><a href="#projects" tabindex="-1" class="deck-label"><rect x="330" y="1700" width="560" height="140" fill="transparent"/><path d="M300 1770 H410"/><circle cx="300" cy="1770" r="9"/><text x="430" y="1768" class="dl-name">Cargo hold</text><text x="430" y="1820" class="dl-sub">Projects</text></a><a href="#skills" tabindex="-1" class="deck-label"><rect x="330" y="2130" width="560" height="140" fill="transparent"/><path d="M300 2200 H410"/><circle cx="300" cy="2200" r="9"/><text x="430" y="2198" class="dl-name">Fuel tanks</text><text x="430" y="2250" class="dl-sub">What I use</text></a><a href="#contact" tabindex="-1" class="deck-label"><rect x="330" y="2540" width="560" height="140" fill="transparent"/><path d="M300 2610 H410"/><circle cx="300" cy="2610" r="9"/><text x="430" y="2608" class="dl-name">Engine room</text><text x="430" y="2660" class="dl-sub">Contact</text></a></g>
       </g>
     </svg>
     <div class="dim" id="dim"></div>
   </div>
 
   <!-- Small map of the ship: the dot shows where you are -->
-  <svg class="minimap" viewBox="-360 -60 720 2820" aria-hidden="true">
-    <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z"/><path d="M-120 2330 L-190 2700 H190 L120 2330"/>
-    <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 2010 H320"/>
+  <svg class="minimap" viewBox="-360 -60 720 3240" aria-hidden="true">
+    <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z"/><path d="M-120 2750 L-190 3120 H190 L120 2750"/>
+    <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 1980 H320 M-320 2430 H320"/>
     <circle id="map-dot" cx="0" cy="300" r="105"/>
   </svg>
 
@@ -160,6 +178,7 @@
     <a href="#top" class="logo"><span class="logo-dot"></span>Sreevenkat</a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#books">Books</a>
       <a href="#launch-day">Launch</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
@@ -241,6 +260,60 @@
       </div>
     </section>
 
+    </div>
+    <div class="travel"></div>
+
+    <!-- CREW CABIN -->
+    <div class="room" data-room="cabin">
+    <section id="books" class="section reveal">
+      <div class="projects-head">
+        <h2>Books I have read</h2>
+        <div class="row-arrows">
+          <button type="button" id="books-prev" aria-label="Previous books">←</button>
+          <button type="button" id="books-next" aria-label="More books">→</button>
+        </div>
+      </div>
+      <div class="project-row book-row" id="book-row" tabindex="0" role="region" aria-label="Books, scroll sideways">
+        <div class="book-group">
+          <h3>Read</h3>
+          <div class="book-list">
+              <article class="book">
+                <img src="https://covers.openlibrary.org/b/id/12012263-L.jpg" alt="Cover of The Ramayana" loading="lazy">
+                <h4>The Ramayana</h4>
+                <p>Amar Chitra Katha</p>
+                <p class="book-note">The full comic series</p>
+              </article>
+              <article class="book">
+                <img src="https://covers.openlibrary.org/b/id/15267110-L.jpg" alt="Cover of The Book Thief" loading="lazy">
+                <h4>The Book Thief</h4>
+                <p>Markus Zusak</p>
+              </article>
+              <article class="book">
+                <img src="https://covers.openlibrary.org/b/id/8100018-L.jpg" alt="Cover of The Odyssey" loading="lazy">
+                <h4>The Odyssey</h4>
+                <p>Homer</p>
+              </article>
+          </div>
+        </div>
+        <div class="book-group">
+          <h3>Reading now</h3>
+          <div class="book-list">
+              <article class="book">
+                <img src="https://covers.openlibrary.org/b/id/15241435-L.jpg" alt="Cover of The Mahabharata" loading="lazy">
+                <h4>The Mahabharata</h4>
+                <p>Translated by Bibek Debroy</p>
+                <p class="book-note">A 10-book series</p>
+              </article>
+              <article class="book">
+                <img src="https://covers.openlibrary.org/b/id/14428293-L.jpg" alt="Cover of Psycho-Cybernetics" loading="lazy">
+                <h4>Psycho-Cybernetics</h4>
+                <p>Maxwell Maltz</p>
+              </article>
+          </div>
+        </div>
+      </div>
+      <p class="cover-credit">Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></p>
+    </section>
     </div>
     <div class="travel"></div>
 

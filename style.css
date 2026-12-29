@@ -558,7 +558,7 @@ footer { position: relative; z-index: 1; }
 .deck-label.hot circle { fill: var(--accent); }
 
 /* Small map of the ship */
-.minimap { position: fixed; right: 18px; top: 50%; width: 36px; height: 141px; margin-top: -70px; z-index: 15; pointer-events: none; }
+.minimap { position: fixed; right: 18px; top: 50%; width: 36px; height: 162px; margin-top: -81px; z-index: 15; pointer-events: none; }
 .minimap path { fill: none; stroke: #8b9ab6; stroke-width: 34; opacity: .75; }
 .minimap circle { fill: var(--accent); stroke: #fff; stroke-width: 30; }
 @media (max-width: 1200px) { .minimap { display: none; } }
@@ -566,3 +566,21 @@ footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .enter, .travel, .outro { height: 30vh; }
 }
+
+/* ===== Books ===== */
+.book-row { gap: 0; }
+.book-group { flex: none; }
+.book-group + .book-group { margin-left: 2rem; padding-left: 2rem; border-left: 1px solid var(--glass-border); }
+.book-group h3 { margin-bottom: 1rem; font-size: 1.15rem; }
+.book-list { display: flex; gap: 1.5rem; }
+.book { width: 220px; scroll-snap-align: start; }
+.book img {
+  display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: .85rem;
+  border-radius: 6px 10px 10px 6px; background: hsl(var(--h) 30% 16%); box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+.book h4 { font-size: 1.05rem; line-height: 1.3; }
+.book p { color: var(--muted); font-size: .92rem; }
+.cover-credit { margin-top: .75rem; color: var(--muted); font-size: .82rem; }
+.s-shelf { fill: hsl(var(--h) 26% 13%); stroke: hsl(var(--h) 22% 38%); stroke-width: 4; }
+.s-rail { fill: hsl(var(--h) 22% 40%); }
+@media (max-width: 760px) { .book { width: 180px; } }

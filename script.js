@@ -188,22 +188,24 @@ function updateStory() {
   if (!videoOn && !launchVideo.paused) launchVideo.pause();
 }
 
-// --- Projects: swipe, scroll sideways or use the arrows; scrolling down just moves on ---
-const projectRow = $("project-row");
-const prevBtn = $("projects-prev");
-const nextBtn = $("projects-next");
-function updateArrows() {
-  const max = projectRow.scrollWidth - projectRow.clientWidth;
-  prevBtn.disabled = projectRow.scrollLeft <= 4;
-  nextBtn.disabled = projectRow.scrollLeft >= max - 4;
+// --- Books and projects: swipe, scroll sideways or use the arrows ---
+function sideRow(row, prev, next, itemSelector) {
+  const [a, b] = row.querySelectorAll(itemSelector);
+  const update = () => {
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4;
+  };
+  const move = (dir) => row.scrollBy({
+    left: dir * (b.getBoundingClientRect().left - a.getBoundingClientRect().left),
+    behavior: reduceMotion ? "auto" : "smooth",
+  });
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  row.addEventListener("scroll", update, { passive: true });
+  return update;
 }
-function moveProjects(dir) {
-  const [a, b] = projectRow.children;
-  projectRow.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: reduceMotion ? "auto" : "smooth" });
-}
-prevBtn.addEventListener("click", () => moveProjects(-1));
-nextBtn.addEventListener("click", () => moveProjects(1));
-projectRow.addEventListener("scroll", updateArrows, { passive: true });
+const updateBookArrows = sideRow($("book-row"), $("books-prev"), $("books-next"), ".book");
+const updateProjectArrows = sideRow($("project-row"), $("projects-prev"), $("projects-next"), ".card");
 
 let ticking = false;
 function onStoryScroll() {
@@ -222,7 +224,7 @@ onStoryScroll();
 // =====================================================================
 // The ship: a camera flies around the drawing as you scroll
 // =====================================================================
-// Drawing units: the ship is centred on x = 0, nose at y = 0, nozzle at y = 2700.
+// Drawing units: the ship is centred on x = 0, nose at y = 0, nozzle at y = 3120.
 const stage = $("stage");
 const ship = $("ship");
 const shipBody = $("ship-body");
@@ -236,7 +238,7 @@ const dim = $("dim");
 const mapDot = $("map-dot");
 const labelLinks = [...deckLabels.querySelectorAll("a")];
 const rooms = [...document.querySelectorAll(".room")];
-const ROOM_Y = { cockpit: 510, payload: 930, cargo: 1350, tanks: 1780, engine: 2480 };
+const ROOM_Y = { cockpit: 510, cabin: 930, payload: 1350, cargo: 1770, tanks: 2200, engine: 2900 };
 
 let keys = [];      // camera stops: { at: scroll position, cam: what the camera shows there }
 let roomStart = []; // scroll position where the camera settles into each room
@@ -250,13 +252,13 @@ function buildCamera() {
   const wide = aspect >= 1 && innerWidth > 900;
 
   // Opening shot: beside the text on big screens, rising from below it on phones
-  const heroW = wide ? 3350 * aspect : 1300;
+  const heroW = wide ? 3780 * aspect : 1300;
   const hero = wide
-    ? { x: -0.24 * heroW, y: 1540, w: heroW, rot: 14 }
+    ? { x: -0.24 * heroW, y: 1750, w: heroW, rot: 14 }
     : { x: 0, y: -0.14 * (heroW / aspect), w: heroW, rot: 0 };
   const view = (o) => ({ x: 0, y: 1400, w: 1000, rot: 0, open: 1, labels: 0, dim: 0, ...o });
-  const whole = { x: 0, y: 1600, w: fit(1400, 3500) };
-  const opened = view({ x: 170, y: 1370, w: fit(1500, 3050), labels: 1 });
+  const whole = { x: 0, y: 1810, w: fit(1400, 3930) };
+  const opened = view({ x: 170, y: 1580, w: fit(1500, 3480), labels: 1 });
 
   keys = [
     { at: 0, cam: view({ ...hero, open: 0 }) },
@@ -269,7 +271,7 @@ function buildCamera() {
     const r = room.getBoundingClientRect();
     const top = r.top + scrollY, bottom = top + r.height;
     const y = ROOM_Y[room.dataset.room];
-    const cam = view({ y, w: aspect >= 1 ? Math.max(760, 400 * aspect) * (i === 4 ? 1.55 : 1) : 440, dim: 1 });
+    const cam = view({ y, w: aspect >= 1 ? Math.max(760, 400 * aspect) * (room.dataset.room === "engine" ? 1.55 : 1) : 440, dim: 1 });
     if (i > 0) { // pull back to see the ship, halfway between the two rooms
       const prev = keys[keys.length - 1];
       const start = top - H * 0.4;
@@ -316,7 +318,7 @@ function drawShip(pos) {
   if (state !== shown) {
     shown = state;
     ship.setAttribute("viewBox", box);
-    shipBody.setAttribute("transform", `rotate(${c.rot.toFixed(2)} 0 1400)`);
+    shipBody.setAttribute("transform", `rotate(${c.rot.toFixed(2)} 0 1600)`);
     // The shell: halves slide apart, then fade
     skin.style.display = c.open > 0.995 ? "none" : "";
     inside.style.display = c.open < 0.005 ? "none" : "";
@@ -328,7 +330,7 @@ function drawShip(pos) {
     deckLabels.style.opacity = String(clamp01(c.labels * 1.6 - 0.6));
     deckLabels.style.display = c.labels < 0.4 ? "none" : "";
     dim.style.opacity = String(c.dim);
-    mapDot.setAttribute("cy", String(Math.round(c.dim > 0.5 ? c.y : Math.min(2330, Math.max(300, c.y)))));
+    mapDot.setAttribute("cy", String(Math.round(c.dim > 0.5 ? c.y : Math.min(2750, Math.max(300, c.y)))));
   }
   // Light up the part of the ship you're heading into
   let next = roomStart.findIndex((at) => at >= pos - 2);
@@ -338,8 +340,8 @@ function drawShip(pos) {
     labelLinks.forEach((a, i) => a.classList.toggle("hot", i === next));
   }
   // Only burn the engine while it can be seen
-  ship.classList.toggle("flame-on", pos < innerHeight * 2.4 || pos > roomStart[4] - innerHeight);
-  ship.classList.toggle("fueled", pos > roomStart[3] - innerHeight * 0.4);
+  ship.classList.toggle("flame-on", pos < innerHeight * 2.4 || pos > roomStart[5] - innerHeight);
+  ship.classList.toggle("fueled", pos > roomStart[4] - innerHeight * 0.4);
 }
 
 // The camera follows the scroll with a little lag, which makes it feel smooth
@@ -353,7 +355,8 @@ function followScroll() {
 const wakeCamera = () => { if (!camFrame) camFrame = requestAnimationFrame(followScroll); };
 
 function measure() {
-  updateArrows();
+  updateBookArrows();
+  updateProjectArrows();
   buildCamera();
   shown = "";
   onStoryScroll();

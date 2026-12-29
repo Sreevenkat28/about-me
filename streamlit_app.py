@@ -8,7 +8,7 @@ HERE = Path(__file__).parent
 
 st.set_page_config(
     page_title="Sreevenkat Aditya Simisetty",
-    page_icon="👋",
+    page_icon="🚀",
     layout="wide",
     initial_sidebar_state="collapsed",
 )

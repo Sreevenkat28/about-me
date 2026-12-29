@@ -87,15 +87,14 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background .5s, color .5s;
 }
-h1, h2, h3, h4, .logo, .btn, .countdown {
+h1, h2, h3, h4, .logo, .btn {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
 /* ===== Liquid glass ===== */
-.nav, .facts, .interest, .card, .skill-group,
-.countdown, .relaunch, .btn.ghost, .theme-toggle, .chip, .launch, .to-top {
+.nav, .facts, .interest, .card, .panel, .btn.ghost, .to-top {
   background: var(--glass);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
@@ -124,7 +123,8 @@ a { color: inherit; }
 @keyframes drift { to { transform: translate(70px, 50px) scale(1.12); } }
 [data-theme="dark"] .blob { opacity: .5; }
 
-#stars { position: absolute; inset: 0; opacity: var(--stars-opacity); transition: opacity .6s; }
+#stars { position: absolute; left: 0; right: 0; top: -100%; height: 200%; animation: cruise 40s linear infinite; }
+@keyframes cruise { to { transform: translateY(50%); } }
 .star { position: absolute; border-radius: 50%; background: var(--star); animation: twinkle var(--t, 3s) ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .15; } to { opacity: .9; } }
 .shooting-star {
@@ -178,8 +178,9 @@ section[id] { scroll-margin-top: 90px; }
 /* ===== Hero ===== */
 .hero {
   min-height: calc(100vh - 80px);
-  display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2.5rem; padding: 2rem 0;
+  display: flex; align-items: center; padding: 2rem 0;
 }
+.hero-text { width: min(34rem, 52%); }
 .eyebrow { color: var(--accent); font-weight: 600; margin-bottom: .4rem; }
 h1 { font-weight: 700; font-size: clamp(2.5rem, 6.5vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em; }
 .gradient-text { color: var(--accent); }
@@ -201,93 +202,6 @@ h1 { font-weight: 700; font-size: clamp(2.5rem, 6.5vw, 4.5rem); line-height: 1.0
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 8px 24px var(--glow);
 }
 .btn.primary:hover { filter: brightness(1.07); }
-
-/* ===== Launch scene ===== */
-.launch { --lift: -230px; position: relative; height: min(540px, 72vh); border-radius: 32px; overflow: hidden; }
-.launch::before {
-  content: ""; position: absolute; top: 30px; right: 34px; width: 50px; height: 50px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, var(--moon)); box-shadow: 0 0 40px var(--moon);
-}
-.countdown {
-  position: absolute; top: 20px; left: 20px; z-index: 5; padding: .32rem .85rem; border-radius: 999px;
-  font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums;
-}
-.countdown.go { background: linear-gradient(180deg, var(--btn-top), var(--btn-bot)); color: #fff; }
-.ground { position: absolute; left: -10%; right: -10%; bottom: -40px; height: 110px; border-radius: 50% 50% 0 0; background: var(--ground); opacity: .85; }
-.pad { position: absolute; bottom: 52px; left: 50%; width: 150px; height: 14px; transform: translateX(-50%); background: var(--pad); border-radius: 4px; z-index: 2; }
-.tower {
-  position: absolute; bottom: 60px; left: calc(50% - 95px); width: 18px; height: 260px; z-index: 1;
-  background: repeating-linear-gradient(45deg, transparent 0 8px, var(--pad) 8px 10px),
-              repeating-linear-gradient(-45deg, transparent 0 8px, var(--pad) 8px 10px);
-  border-left: 3px solid var(--pad); border-right: 3px solid var(--pad);
-}
-.rocket-move { position: absolute; bottom: 64px; left: 50%; width: 92px; margin-left: -46px; z-index: 3; }
-.rocket { width: 100%; display: block; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .18)); }
-
-.flame {
-  position: absolute; top: 100%; left: 50%; width: 34px; height: 90px; margin-top: -6px;
-  transform: translateX(-50%) scaleY(0); transform-origin: top center; transition: transform .4s ease-out;
-}
-.flame-outer, .flame-inner {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%; animation: flicker .12s infinite alternate;
-}
-.flame-outer { width: 34px; height: 90px; background: linear-gradient(180deg, #ffe08a, #ff9a3c 55%, rgba(255, 120, 60, 0)); }
-.flame-inner { width: 16px; height: 50px; background: linear-gradient(180deg, #fff, #fff3c4 55%, rgba(255, 230, 150, 0)); }
-@keyframes flicker { to { transform: translateX(-50%) scaleY(1.12) scaleX(.92); } }
-
-.smoke { position: absolute; bottom: 50px; left: 50%; width: 0; height: 0; z-index: 4; }
-.puff { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .9); animation: puff var(--d, 2.4s) ease-out forwards; }
-[data-theme="dark"] .puff { background: rgba(210, 220, 220, .45); }
-@keyframes puff {
-  from { transform: translate(-50%, 0) scale(.3); opacity: .95; }
-  to { transform: translate(calc(-50% + var(--x)), var(--y)) scale(1.6); opacity: 0; }
-}
-
-.launch.ignite .flame { transform: translateX(-50%) scaleY(.55); }
-.launch.ignite .rocket-shake { animation: shake .08s infinite; }
-.launch.liftoff .flame { transform: translateX(-50%) scaleY(1); }
-.launch.liftoff .rocket-move { animation: liftoff 1.6s cubic-bezier(.55, 0, .9, .5) forwards; }
-.launch.away .rocket-move { visibility: hidden; }
-@keyframes shake {
-  0% { transform: translate(0, 0); } 25% { transform: translate(-1.5px, .5px); }
-  50% { transform: translate(1px, -.5px); } 75% { transform: translate(-.5px, 1px); }
-}
-@keyframes liftoff { to { transform: translateY(var(--lift)); } }
-
-.relaunch {
-  position: absolute; bottom: 14px; right: 14px; z-index: 6; padding: .5rem 1rem; border-radius: 999px;
-  cursor: pointer; color: var(--text); font: 600 .88rem -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-  opacity: 0; pointer-events: none; transition: opacity .4s, transform .15s;
-}
-.relaunch:hover { transform: translateY(-2px); }
-.launch.done .relaunch { opacity: 1; pointer-events: auto; }
-
-/* ===== Flying rocket (moves around the page) ===== */
-#flyer {
-  position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
-  width: 92px; display: none; will-change: transform;
-}
-#flyer.on { display: block; }
-#flyer .flame { transform: translateX(-50%) scaleY(1); transition: none; }
-#flyer .rocket-shake { animation: none; }
-#trail { position: fixed; inset: 0; z-index: 39; pointer-events: none; }
-.spark {
-  position: fixed; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
-  background: radial-gradient(circle, #fff 0, #ffd27a 40%, rgba(255, 150, 60, 0) 70%);
-  animation: spark .9s ease-out forwards;
-}
-.spark.smoke-dot { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: radial-gradient(circle, rgba(255,255,255,.7), rgba(255,255,255,0) 70%); animation-duration: 1.4s; }
-[data-theme="dark"] .spark.smoke-dot { background: radial-gradient(circle, rgba(200,215,215,.35), rgba(200,215,215,0) 70%); }
-@keyframes spark { to { opacity: 0; scale: 2.2; } }
-
-/* ===== Altimeter (scroll progress) ===== */
-.altimeter { position: fixed; right: 18px; top: 50%; height: 50vh; transform: translateY(-50%); width: 26px; z-index: 15; }
-.alt-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--line); border-radius: 4px; overflow: hidden; }
-.alt-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 0%; background: linear-gradient(0deg, var(--btn-bot), var(--accent)); }
-.alt-rocket { position: absolute; left: 50%; bottom: 0; font-size: 1.15rem; transform: translate(-50%, 50%) rotate(-45deg); transition: scale .3s; }
-.alt-rocket.docked { animation: dock .6s ease-out; }
-@keyframes dock { 50% { scale: 1.8; } }
 
 /* ===== Back to top ===== */
 .to-top {
@@ -370,8 +284,8 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 2.5rem; }
-  .launch { height: 420px; --lift: -150px; }
+  .hero { align-items: flex-start; padding-top: 1.5rem; }
+  .hero-text { width: 100%; }
   .interests, .skills { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -385,27 +299,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
   .nav nav::-webkit-scrollbar { display: none; }
   section[id] { scroll-margin-top: 130px; }
   .about-grid, .cards { grid-template-columns: 1fr; }
-  .altimeter { display: none; }
-  #flyer { width: 64px; }
 }
-
-/* ===== Stars theme ===== */
-.sparkle {
-  position: absolute; color: var(--star); line-height: 1; opacity: .7;
-  animation: sparkle var(--t, 4s) ease-in-out infinite alternate;
-  text-shadow: 0 0 8px var(--star);
-}
-@keyframes sparkle { from { opacity: .2; transform: scale(.7) rotate(0deg); } to { opacity: .95; transform: scale(1.1) rotate(25deg); } }
-.launch-star { position: absolute; border-radius: 50%; background: var(--star); z-index: 0; animation: twinkle var(--t, 3s) ease-in-out infinite alternate; }
-.contact { position: relative; }
-.constellation {
-  position: absolute; left: 50%; top: 2.5rem; width: min(600px, 100%); transform: translateX(-50%);
-  z-index: -1; opacity: .5; pointer-events: none;
-}
-.constellation polyline { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 6; opacity: .6; }
-.constellation circle { fill: var(--star); animation: twinkle 2.5s ease-in-out infinite alternate; }
-.constellation circle:nth-child(2n) { animation-delay: -1.2s; }
-.constellation circle:nth-child(3n) { animation-delay: -.6s; }
 
 /* ===== Cricket ===== */
 .facts .facts-title {
@@ -478,7 +372,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 /* =====================================================================
    Scroll storytelling (Apple-style): pinned panels driven by scroll
    ===================================================================== */
-.hero-text, .launch { will-change: transform, opacity; }
+.hero-text { will-change: transform, opacity; }
 
 /* Big statement: words go from dim to bright as you scroll */
 .statement { height: 200vh; position: relative; }
@@ -577,3 +471,97 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 .contact .form-status { margin: 0; font-size: .95rem; color: var(--text); }
 .form-status:empty { display: none; }
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   The rocket ship
+   ===================================================================== */
+.stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#ship { position: absolute; inset: 0; width: 100%; height: 100%; animation: arrive 1.8s cubic-bezier(.16, .8, .2, 1) both; }
+@keyframes arrive { from { transform: translateY(70vh); } to { transform: none; } }
+.dim { /* darkens the room behind the text so it stays readable */
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at center, hsl(var(--h) 45% 4% / .66), hsl(var(--h) 45% 4% / .42));
+}
+
+/* The page scrolls in front of the ship; empty areas let clicks reach the deck labels */
+main { position: relative; z-index: 1; pointer-events: none; }
+.hero-text, .room { pointer-events: auto; }
+footer { position: relative; z-index: 1; }
+.enter { height: 170vh; }
+.travel { height: 120vh; }
+.outro { height: 130vh; }
+.room > .section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.room > .contact { align-items: center; }
+.room .contact-form { width: 100%; }
+.scroll-hint { margin-top: 2rem; color: var(--muted); font-size: .95rem; }
+
+/* Panels inside the ship: darker glass, so text reads well over the drawing */
+.room {
+  --glass: linear-gradient(135deg, hsl(var(--h) 36% 17% / .8), hsl(var(--h) 45% 8% / .76));
+  --muted: hsl(var(--h) 14% 76%);
+}
+.panel { border-radius: 26px; padding: 1.75rem; }
+.about-grid { gap: 1.5rem; }
+.about-text p:last-child { margin-bottom: 0; }
+.skills-list { width: 100%; }
+.statement-text .w { color: hsl(var(--h) 18% 48%); }
+.statement-text, .step h2, .room h2 { text-shadow: 0 2px 24px rgba(0, 0, 0, .55); }
+
+/* Ship materials */
+.s-hull { fill: none; stroke: #a9b6cc; stroke-width: 16; }
+.s-deck { fill: none; stroke: hsl(var(--h) 18% 40%); stroke-width: 26; }
+.s-deck-light { fill: none; stroke: hsl(var(--h) 85% 72%); stroke-width: 2.5; }
+.s-rib { fill: none; stroke: hsl(var(--h) 25% 30% / .55); stroke-width: 5; }
+.s-frame { fill: none; stroke: #8593ae; stroke-width: 8; stroke-linejoin: round; }
+.s-console { fill: hsl(var(--h) 24% 20%); stroke: hsl(var(--h) 22% 42%); stroke-width: 3; }
+.s-screen { fill: hsl(var(--h) 70% 14%); stroke: hsl(var(--h) 65% 48%); stroke-width: 1.5; }
+.s-graph { fill: none; stroke: hsl(var(--h) 90% 72%); stroke-width: 2.5; }
+.s-seat { fill: hsl(var(--h) 22% 11%); stroke: hsl(var(--h) 18% 32%); stroke-width: 3; }
+.s-lit { fill: hsl(var(--h) 85% 68%); }
+.s-warm { fill: #ffb454; }
+.s-lamp { fill: #eaf1ff; }
+.s-stand { fill: hsl(var(--h) 60% 30%); stroke: hsl(var(--h) 85% 68%); stroke-width: 2.5; }
+.s-arm { fill: none; stroke: #7585a3; stroke-width: 9; }
+.s-crate { fill: hsl(var(--h) 26% 27%); stroke: hsl(var(--h) 24% 46%); stroke-width: 3; }
+.s-strap { fill: none; stroke: hsl(var(--h) 24% 15%); stroke-width: 6; }
+.s-tag { fill: #ffb454; }
+.s-tank { fill: hsl(var(--h) 32% 10%); stroke: #93a2bd; stroke-width: 7; }
+.s-fuel { fill: hsl(var(--h) 72% 46%); transform-box: fill-box; transform-origin: bottom; transform: scaleY(.12); transition: transform 1.8s cubic-bezier(.3, .7, .2, 1); }
+.fueled .s-fuel { transform: none; }
+.s-shine { fill: #fff; opacity: .16; }
+.s-pipe { fill: none; stroke: #6d7c99; stroke-width: 18; stroke-linejoin: round; }
+.s-pump { fill: hsl(var(--h) 20% 26%); stroke: #8b9ab6; stroke-width: 8; }
+.s-hub { fill: #aebbd1; }
+.s-ring { fill: none; stroke: #1c2436; stroke-width: 6; opacity: .7; }
+.s-seam { fill: none; stroke: #5a6885; stroke-width: 3; opacity: .55; }
+.s-glass { fill: #0a1c3e; stroke: #66758f; stroke-width: 11; stroke-linejoin: round; }
+.s-glass-bar { fill: none; stroke: #66758f; stroke-width: 9; }
+.s-fin-front { fill: none; stroke: var(--rocket-2); stroke-width: 22; stroke-linecap: round; }
+.s-name { font: 700 84px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; letter-spacing: 8px; fill: #26324a; }
+
+.flames { opacity: 0; transition: opacity .5s; }
+.flame-on .flames { opacity: 1; }
+.flame-on .flames path { transform-box: fill-box; transform-origin: top; animation: burn .18s steps(2) infinite alternate; }
+.flame-on .flames path + path { animation-duration: .13s; }
+@keyframes burn { to { transform: scaleY(.9) scaleX(.96); } }
+
+/* Names of the ship's parts, shown when the camera pulls back */
+.deck-label { pointer-events: auto; cursor: pointer; opacity: .5; transition: opacity .3s; }
+.deck-label path { fill: none; stroke: #c4d2ec; stroke-width: 4; }
+.deck-label circle { fill: #c4d2ec; }
+.dl-name, .dl-sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #f1f5ff; }
+.dl-name { font-size: 62px; font-weight: 650; }
+.dl-sub { font-size: 42px; fill: #aab8d4; }
+.deck-label.hot, .deck-label:hover { opacity: 1; }
+.deck-label.hot path { stroke: var(--accent); }
+.deck-label.hot circle { fill: var(--accent); }
+
+/* Small map of the ship */
+.minimap { position: fixed; right: 18px; top: 50%; width: 36px; height: 141px; margin-top: -70px; z-index: 15; pointer-events: none; }
+.minimap path { fill: none; stroke: #8b9ab6; stroke-width: 34; opacity: .75; }
+.minimap circle { fill: var(--accent); stroke: #fff; stroke-width: 30; }
+@media (max-width: 1200px) { .minimap { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .travel, .outro { height: 30vh; }
+}

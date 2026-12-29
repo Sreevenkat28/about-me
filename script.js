@@ -5,37 +5,17 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 root.dataset.theme = "dark";
 
-// ===== Stars for dark mode =====
-for (let i = 0; i < 120; i++) {
-  const s = document.createElement("span");
-  const size = Math.random() * 2 + 0.6;
-  s.className = "star";
-  s.style.cssText =
-    `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;` +
-    `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
-  $("stars").appendChild(s);
-}
-
-// Bigger four-point sparkles across the page
-for (let i = 0; i < 6; i++) {
-  const s = document.createElement("span");
-  s.className = "sparkle";
-  s.textContent = "✦";
-  s.style.cssText =
-    `left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${(8 + Math.random() * 10).toFixed(0)}px;` +
-    `--t:${(2.5 + Math.random() * 3).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
-  $("stars").appendChild(s);
-}
-
-// Stars in the launch scene's sky
-for (let i = 0; i < 28; i++) {
-  const s = document.createElement("span");
-  const size = Math.random() * 2.2 + 0.8;
-  s.className = "launch-star";
-  s.style.cssText =
-    `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 60}%;` +
-    `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
-  $("launch").appendChild(s);
+// ===== Stars outside the ship =====
+// Each star is drawn twice, half the layer apart, so the drift loops without a jump.
+for (let i = 0; i < 70; i++) {
+  const size = Math.random() * 2 + 0.6, x = Math.random() * 100, y = Math.random() * 50;
+  const timing = `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
+  for (const top of [y, y + 50]) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.style.cssText = `width:${size}px;height:${size}px;left:${x}%;top:${top}%;${timing}`;
+    $("stars").appendChild(s);
+  }
 }
 
 // ===== Copy email =====
@@ -132,183 +112,9 @@ function updateActiveLink() {
   }
 }
 
-// ===== Rocket launch from the pad =====
-const launch = $("launch");
-const countdown = $("countdown");
-const smoke = $("smoke");
-const flyer = $("flyer");
-const trail = $("trail");
-const altRocket = $("alt-rocket");
-let timers = [];
-let smokeTimer = null;
-let flightFrame = null;
-
-// The flying rocket is a copy of the one on the pad
-flyer.appendChild(launch.querySelector(".rocket-shake").cloneNode(true));
-
-function puff() {
-  const p = document.createElement("span");
-  const size = 30 + Math.random() * 40;
-  const dir = Math.random() < 0.5 ? -1 : 1;
-  p.className = "puff";
-  p.style.cssText =
-    `width:${size}px;height:${size}px;--x:${dir * (40 + Math.random() * 120)}px;` +
-    `--y:${-(Math.random() * 50)}px;--d:${(1.8 + Math.random() * 1.4).toFixed(2)}s`;
-  smoke.appendChild(p);
-  p.addEventListener("animationend", () => p.remove());
-}
-
-function resetLaunch() {
-  timers.forEach(clearTimeout);
-  timers = [];
-  clearInterval(smokeTimer);
-  cancelAnimationFrame(flightFrame);
-  smoke.innerHTML = "";
-  trail.innerHTML = "";
-  flyer.classList.remove("on");
-  launch.classList.remove("ignite", "liftoff", "away", "done");
-  countdown.classList.remove("go");
-}
-
-function runLaunch() {
-  resetLaunch();
-  if (reduceMotion) {
-    launch.classList.add("away", "done");
-    countdown.textContent = "Landed";
-    return;
-  }
-  void launch.offsetWidth; // restart CSS animations
-  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-
-  countdown.textContent = "T-3";
-  at(800, () => { countdown.textContent = "T-2"; });
-  at(1600, () => {
-    countdown.textContent = "T-1";
-    launch.classList.add("ignite");
-    smokeTimer = setInterval(puff, 70);
-  });
-  at(2400, () => {
-    countdown.textContent = "Liftoff";
-    countdown.classList.add("go");
-    launch.classList.add("liftoff");
-  });
-  at(3200, () => clearInterval(smokeTimer));
-  at(3950, startFlight); // hand over to the rocket that flies around the page
-}
-$("relaunch").addEventListener("click", runLaunch);
-
-// ===== The rocket flies around the page, then docks in the side tracker =====
-function catmullRom(pts, u) {
-  const n = pts.length - 1;
-  const seg = Math.min(n - 1, Math.floor(u * n));
-  const t = u * n - seg;
-  const p0 = pts[Math.max(0, seg - 1)], p1 = pts[seg], p2 = pts[seg + 1], p3 = pts[Math.min(n, seg + 2)];
-  const f = (a, b, c, d) =>
-    0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
-  return [f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])];
-}
-
-function dockPoint() {
-  const r = altRocket.getBoundingClientRect();
-  return r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, -120]; // no tracker on phones: fly off the top
-}
-
-function startFlight() {
-  const pad = launch.querySelector(".rocket-move").getBoundingClientRect();
-  const w = pad.width, h = pad.height;
-  const sx = pad.left + w / 2, sy = pad.top + h / 2;
-  const W = innerWidth, H = innerHeight;
-
-  launch.classList.add("away");
-  countdown.textContent = "In flight";
-  flyer.style.width = w + "px";
-  flyer.classList.add("on");
-
-  // A loop around the screen
-  const pts = [
-    [sx, sy],
-    [sx, Math.max(H * 0.14, sy - H * 0.35)],
-    [W * 0.5, H * 0.12],
-    [W * 0.14, H * 0.3],
-    [W * 0.2, H * 0.74],
-    [W * 0.55, H * 0.84],
-    [W * 0.84, H * 0.6],
-    [W * 0.68, H * 0.28],
-    dockPoint(),
-  ];
-
-  // Measure the path so the rocket moves at an even speed
-  const samples = [];
-  let total = 0, prev = catmullRom(pts, 0);
-  for (let i = 0; i <= 400; i++) {
-    const u = i / 400, p = catmullRom(pts, u);
-    total += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
-    samples.push([total, u]);
-    prev = p;
-  }
-  const uAt = (dist) => {
-    let lo = 0, hi = samples.length - 1;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (samples[mid][0] < dist) lo = mid + 1; else hi = mid; }
-    return samples[lo][1];
-  };
-
-  const duration = 8000;
-  const start = performance.now();
-  let angle = 0, frame = 0;
-
-  function step(now) {
-    const p = Math.min(1, (now - start) / duration);
-    pts[pts.length - 1] = dockPoint(); // follow the tracker if the page scrolls
-    const eased = 1 - Math.pow(1 - p, 1.7); // fast start, gentle arrival
-    const u = uAt(eased * total);
-    const [x, y] = catmullRom(pts, u);
-    const [x2, y2] = catmullRom(pts, Math.min(1, u + 0.004));
-    if (Math.hypot(x2 - x, y2 - y) > 0.5) {
-      const target = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 90;
-      angle += ((((target - angle) % 360) + 540) % 360 - 180) * 0.2; // turn smoothly
-    }
-    const scale = p < 0.12 ? 1 - (p / 0.12) * 0.4 : p > 0.86 ? 0.6 - ((p - 0.86) / 0.14) * 0.45 : 0.6;
-    flyer.style.opacity = p > 0.94 ? String(1 - (p - 0.94) / 0.06) : "1";
-    flyer.style.transform =
-      `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${angle}deg) scale(${scale})`;
-
-    // Exhaust trail behind the engine
-    const rad = (angle * Math.PI) / 180;
-    const back = (h / 2) * scale + 6;
-    const ex = x - Math.sin(rad) * back, ey = y + Math.cos(rad) * back;
-    if (p < 0.95) {
-      const s = document.createElement("span");
-      s.className = frame % 3 === 0 ? "spark smoke-dot" : "spark";
-      s.style.transform = `translate(${ex}px, ${ey}px)`;
-      trail.appendChild(s);
-      s.addEventListener("animationend", () => s.remove());
-    }
-    frame++;
-
-    if (p < 1) {
-      flightFrame = requestAnimationFrame(step);
-    } else {
-      flyer.classList.remove("on");
-      launch.classList.add("done");
-      countdown.textContent = "Landed";
-      altRocket.classList.remove("docked");
-      void altRocket.offsetWidth;
-      altRocket.classList.add("docked");
-    }
-  }
-  flightFrame = requestAnimationFrame(step);
-}
-
-runLaunch();
-
-// ===== Side tracker: rocket climbs as you scroll =====
-const altFill = $("alt-fill");
+// ===== Back to top button =====
 const toTop = $("to-top");
 function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const pct = max > 0 ? Math.min(100, (scrollY / max) * 100) : 0;
-  altFill.style.height = pct + "%";
-  altRocket.style.bottom = pct + "%";
   toTop.classList.toggle("show", scrollY > innerHeight * 0.6);
   updateActiveLink();
 }
@@ -331,14 +137,12 @@ $("year").textContent = new Date().getFullYear();
 // =====================================================================
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-// --- Hero eases away as you scroll past it ---
+// --- Opening text eases away as you scroll past it ---
 const heroText = document.querySelector(".hero-text");
 function updateHero() {
   const p = clamp01(scrollY / (innerHeight * 0.8));
   heroText.style.transform = `translateY(${-p * 50}px) scale(${1 - p * 0.05})`;
   heroText.style.opacity = String(1 - p);
-  launch.style.transform = `translateY(${p * 70}px) scale(${1 - p * 0.06})`;
-  launch.style.opacity = String(1 - p * 0.85);
 }
 
 // --- Statement: words light up one by one ---
@@ -416,7 +220,153 @@ function onStoryScroll() {
   });
 }
 addEventListener("scroll", onStoryScroll, { passive: true });
-addEventListener("resize", () => { setupHScroll(); onStoryScroll(); onScroll(); });
 setupHScroll();
 onStoryScroll();
-addEventListener("load", () => { setupHScroll(); onStoryScroll(); }); // re-measure once fonts/images are in
+
+// =====================================================================
+// The ship: a camera flies around the drawing as you scroll
+// =====================================================================
+// Drawing units: the ship is centred on x = 0, nose at y = 0, nozzle at y = 2700.
+const stage = $("stage");
+const ship = $("ship");
+const shipBody = $("ship-body");
+const inside = $("inside");
+const skin = $("skin");
+const skinL = $("skin-l");
+const skinR = $("skin-r");
+const skinFront = $("skin-front");
+const deckLabels = $("deck-labels");
+const dim = $("dim");
+const mapDot = $("map-dot");
+const labelLinks = [...deckLabels.querySelectorAll("a")];
+const rooms = [...document.querySelectorAll(".room")];
+const ROOM_Y = { cockpit: 510, payload: 930, cargo: 1350, tanks: 1780, engine: 2480 };
+
+let keys = [];      // camera stops: { at: scroll position, cam: what the camera shows there }
+let roomStart = []; // scroll position where the camera settles into each room
+let aspect = 1.6;
+
+function buildCamera() {
+  const H = innerHeight;
+  aspect = stage.clientWidth / stage.clientHeight || 1.6;
+  // Widest view needed to fit an area of the drawing on this screen
+  const fit = (w, h) => Math.max(w, h * aspect);
+  const wide = aspect >= 1 && innerWidth > 900;
+
+  // Opening shot: beside the text on big screens, rising from below it on phones
+  const heroW = wide ? 3350 * aspect : 1300;
+  const hero = wide
+    ? { x: -0.24 * heroW, y: 1540, w: heroW, rot: 14 }
+    : { x: 0, y: -0.14 * (heroW / aspect), w: heroW, rot: 0 };
+  const view = (o) => ({ x: 0, y: 1400, w: 1000, rot: 0, open: 1, labels: 0, dim: 0, ...o });
+  const whole = { x: 0, y: 1600, w: fit(1400, 3500) };
+  const opened = view({ x: 170, y: 1370, w: fit(1500, 3050), labels: 1 });
+
+  keys = [
+    { at: 0, cam: view({ ...hero, open: 0 }) },
+    { at: H * 0.8, cam: view({ ...whole, open: 0 }) },
+    { at: H * 1.6, cam: opened },
+    { at: H * 2.0, cam: opened },
+  ];
+  roomStart = [];
+  rooms.forEach((room, i) => {
+    const r = room.getBoundingClientRect();
+    const top = r.top + scrollY, bottom = top + r.height;
+    const y = ROOM_Y[room.dataset.room];
+    const cam = view({ y, w: aspect >= 1 ? Math.max(760, 400 * aspect) * (i === 4 ? 1.55 : 1) : 440, dim: 1 });
+    if (i > 0) { // pull back to see the ship, halfway between the two rooms
+      const prev = keys[keys.length - 1];
+      const start = top - H * 0.4;
+      keys.push({
+        at: (prev.at + start) / 2,
+        cam: view({ x: 170, y: (prev.cam.y + y) / 2, w: fit(1400, 1350), labels: 1 }),
+      });
+    }
+    roomStart.push(top - H * 0.4);
+    keys.push({ at: top - H * 0.4, cam }, { at: bottom - H * 0.6, cam });
+  });
+  const end = document.documentElement.scrollHeight - H;
+  keys.push({ at: end, cam: view({ ...whole, open: 0 }) });
+  for (let i = 1; i < keys.length; i++) keys[i].at = Math.max(keys[i].at, keys[i - 1].at + 1);
+}
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const mix = (a, b, t) => a + (b - a) * t;
+
+function cameraAt(pos) {
+  if (pos <= keys[0].at) return keys[0].cam;
+  const i = keys.findIndex((k) => k.at >= pos);
+  if (i < 0) return keys[keys.length - 1].cam;
+  const a = keys[i - 1], b = keys[i];
+  const raw = (pos - a.at) / (b.at - a.at);
+  if (reduceMotion) return raw < 0.5 ? a.cam : b.cam;
+  if (a.cam === b.cam) return a.cam;
+  const t = ease(raw);
+  const w = Math.exp(mix(Math.log(a.cam.w), Math.log(b.cam.w), t)); // even zoom speed
+  const ratio = b.cam.w / a.cam.w;
+  // Move sideways in step with the zoom, so the target slides straight into view
+  const m = Math.abs(ratio - 1) > 0.05 ? (w - a.cam.w) / (b.cam.w - a.cam.w) : t;
+  const c = { w, x: mix(a.cam.x, b.cam.x, m), y: mix(a.cam.y, b.cam.y, m) };
+  for (const k of ["rot", "open", "labels", "dim"]) c[k] = mix(a.cam[k], b.cam[k], t);
+  return c;
+}
+
+let shown = "", hotLabel = -1;
+function drawShip(pos) {
+  const c = cameraAt(pos);
+  const h = c.w / aspect;
+  const box = `${(c.x - c.w / 2).toFixed(1)} ${(c.y - h / 2).toFixed(1)} ${c.w.toFixed(1)} ${h.toFixed(1)}`;
+  const state = box + c.rot + c.open + c.labels + c.dim;
+  if (state !== shown) {
+    shown = state;
+    ship.setAttribute("viewBox", box);
+    shipBody.setAttribute("transform", `rotate(${c.rot.toFixed(2)} 0 1400)`);
+    // The shell: halves slide apart, then fade
+    skin.style.display = c.open > 0.995 ? "none" : "";
+    inside.style.display = c.open < 0.005 ? "none" : "";
+    const fade = String(1 - clamp01((c.open - 0.35) / 0.65));
+    skinL.setAttribute("transform", `translate(${(-460 * c.open).toFixed(1)} 0)`);
+    skinR.setAttribute("transform", `translate(${(460 * c.open).toFixed(1)} 0)`);
+    skinL.style.opacity = skinR.style.opacity = fade;
+    skinFront.style.opacity = String(clamp01(1 - c.open * 5));
+    deckLabels.style.opacity = String(clamp01(c.labels * 1.6 - 0.6));
+    deckLabels.style.display = c.labels < 0.4 ? "none" : "";
+    dim.style.opacity = String(c.dim);
+    mapDot.setAttribute("cy", String(Math.round(c.dim > 0.5 ? c.y : Math.min(2330, Math.max(300, c.y)))));
+  }
+  // Light up the part of the ship you're heading into
+  let next = roomStart.findIndex((at) => at >= pos - 2);
+  if (next < 0) next = rooms.length - 1;
+  if (next !== hotLabel) {
+    hotLabel = next;
+    labelLinks.forEach((a, i) => a.classList.toggle("hot", i === next));
+  }
+  // Only burn the engine while it can be seen
+  ship.classList.toggle("flame-on", pos < innerHeight * 2.4 || pos > roomStart[4] - innerHeight);
+  ship.classList.toggle("fueled", pos > roomStart[3] - innerHeight * 0.4);
+}
+
+// The camera follows the scroll with a little lag, which makes it feel smooth
+let camPos = scrollY, camFrame = 0;
+function followScroll() {
+  camPos += (scrollY - camPos) * (reduceMotion ? 1 : 0.16);
+  if (Math.abs(scrollY - camPos) < 0.5) camPos = scrollY;
+  drawShip(camPos);
+  camFrame = camPos === scrollY ? 0 : requestAnimationFrame(followScroll);
+}
+const wakeCamera = () => { if (!camFrame) camFrame = requestAnimationFrame(followScroll); };
+
+function measure() {
+  setupHScroll();
+  buildCamera();
+  shown = "";
+  onStoryScroll();
+  onScroll();
+  wakeCamera();
+}
+addEventListener("scroll", wakeCamera, { passive: true });
+addEventListener("resize", measure);
+addEventListener("load", measure); // re-measure once fonts and images are in
+new ResizeObserver(measure).observe(document.querySelector("main"));
+measure();
+

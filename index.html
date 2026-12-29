@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Background: soft color blobs in light mode, stars in dark mode -->
+  <!-- Space outside the ship -->
   <div class="sky" aria-hidden="true">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
     <div id="stars"></div>
@@ -19,15 +19,142 @@
     <div class="shooting-star s2"></div>
   </div>
 
-  <!-- Scroll progress: a little rocket that climbs as you scroll -->
-  <div class="altimeter" aria-hidden="true">
-    <div class="alt-track"><div class="alt-fill" id="alt-fill"></div></div>
-    <div class="alt-rocket" id="alt-rocket">🚀</div>
+  <!-- The rocket ship. script.js moves a "camera" around this drawing as you scroll. -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <svg id="ship" class="flame-on" viewBox="-2800 -115 5600 3350">
+      <defs>
+        <linearGradient id="gHull" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="320" y2="0">
+          <stop offset="0" stop-color="#7c8ba8"/><stop offset=".3" stop-color="#f3f6fb"/>
+          <stop offset=".55" stop-color="#d5ddea"/><stop offset="1" stop-color="#4f5d7a"/>
+        </linearGradient>
+        <linearGradient id="gPaint" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="320" y2="0">
+          <stop offset="0" style="stop-color:var(--rocket-2)"/><stop offset=".32" style="stop-color:var(--rocket-3)"/>
+          <stop offset="1" style="stop-color:var(--rocket-2)"/>
+        </linearGradient>
+        <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:hsl(var(--h) 24% 25%)"/><stop offset="1" style="stop-color:hsl(var(--h) 32% 12%)"/>
+        </linearGradient>
+        <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dfeaff" stop-opacity=".22"/><stop offset="1" stop-color="#dfeaff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#39445c"/><stop offset=".35" stop-color="#b4bfd2"/><stop offset="1" stop-color="#2a3347"/>
+        </linearGradient>
+        <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#ffc766"/>
+          <stop offset=".6" stop-color="#ff8a3c" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a3c" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe2ff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="gEarth" cx=".5" cy="0" r=".9">
+          <stop offset="0" stop-color="#7cc0ff"/><stop offset=".5" stop-color="#2c6fd0"/><stop offset="1" stop-color="#0c2458"/>
+        </radialGradient>
+        <clipPath id="hullClip"><path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z"/></clipPath>
+        <clipPath id="windowClip"><path d="M-150 372 H150 L226 572 H-226 Z"/></clipPath>
+      </defs>
+
+      <g id="ship-body">
+        <!-- Engine flame and nozzle -->
+        <g class="flames">
+          <path d="M-172 2694 Q-150 2960 0 3260 Q150 2960 172 2694 Z" fill="url(#gFlame)"/>
+          <path d="M-84 2694 Q-70 2850 0 3010 Q70 2850 84 2694 Z" fill="url(#gCore)"/>
+        </g>
+        <path d="M-60 2320 H60 L52 2400 Q80 2560 186 2700 H-186 Q-80 2560 -52 2400 Z" fill="url(#gMetal)"/>
+        <path d="M-66 2470 H66 M-98 2550 H98 M-140 2630 H140" class="s-ring"/>
+
+        <!-- Inside of the ship -->
+        <g id="inside">
+          <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+
+            <!-- Cockpit -->
+            <rect x="-330" y="180" width="660" height="520" fill="url(#gWall)"/>
+            <g clip-path="url(#windowClip)">
+              <rect x="-240" y="360" width="480" height="220" fill="#030714"/>
+              <g fill="#fff"><circle cx="-40" cy="423" r="2.4"/><circle cx="128" cy="397" r="1"/><circle cx="69" cy="409" r="1.8"/><circle cx="93" cy="399" r="1.3"/><circle cx="-186" cy="407" r="2.4"/><circle cx="9" cy="402" r="1.3"/><circle cx="-159" cy="526" r="2.4"/><circle cx="-175" cy="529" r="1"/><circle cx="-91" cy="546" r="1"/><circle cx="90" cy="534" r="2.4"/><circle cx="-180" cy="441" r="1"/><circle cx="80" cy="419" r="1.8"/><circle cx="9" cy="421" r="1"/><circle cx="87" cy="463" r="1.3"/><circle cx="-153" cy="533" r="1.3"/><circle cx="-15" cy="409" r="1"/><circle cx="83" cy="400" r="1.3"/><circle cx="49" cy="559" r="2.4"/><circle cx="192" cy="465" r="2.4"/><circle cx="94" cy="501" r="1.8"/><circle cx="-52" cy="448" r="1.3"/><circle cx="152" cy="447" r="1"/><circle cx="89" cy="461" r="2.4"/><circle cx="-30" cy="499" r="1.8"/><circle cx="106" cy="403" r="1"/><circle cx="57" cy="492" r="1.3"/><circle cx="182" cy="472" r="1.3"/><circle cx="45" cy="492" r="1"/><circle cx="137" cy="404" r="1.8"/><circle cx="-31" cy="474" r="2.4"/><circle cx="91" cy="501" r="1"/><circle cx="-158" cy="454" r="2.4"/><circle cx="151" cy="555" r="1"/><circle cx="-174" cy="464" r="2.4"/><circle cx="-60" cy="483" r="1.8"/><circle cx="-194" cy="503" r="1.8"/><circle cx="-119" cy="541" r="1"/><circle cx="47" cy="400" r="1.3"/><circle cx="188" cy="458" r="1.3"/><circle cx="173" cy="448" r="2.4"/><circle cx="-5" cy="512" r="1"/><circle cx="-120" cy="499" r="2.4"/><circle cx="76" cy="456" r="1.3"/><circle cx="15" cy="525" r="1.8"/><circle cx="156" cy="491" r="1.8"/><circle cx="144" cy="482" r="1.3"/></g>
+              <ellipse cx="60" cy="690" rx="330" ry="170" fill="url(#gEarth)"/>
+            </g>
+            <path d="M-150 372 H150 L226 572 H-226 Z M-52 372 L-76 572 M52 372 L76 572" class="s-frame"/>
+            <path d="M-262 604 H262 L300 700 H-300 Z" class="s-console"/>
+            <rect x="-196" y="614" width="104" height="38" rx="5" class="s-screen"/>
+            <rect x="-78" y="614" width="156" height="38" rx="5" class="s-screen"/>
+            <rect x="92" y="614" width="104" height="38" rx="5" class="s-screen"/>
+            <path d="M-186 640 l18 -10 18 6 20 -14 18 8 20 -6 M-66 633 h40 l8 -12 10 22 10 -14 h62 M104 642 v-12 m16 12 v-20 m16 20 v-8 m16 8 v-16 m16 16 v-22" class="s-graph"/>
+            <circle cx="-190" cy="664" r="4" class="s-warm"/><circle cx="-170" cy="664" r="4" class="s-lit"/><circle cx="-150" cy="664" r="4" class="s-lit"/><circle cx="-130" cy="664" r="4" class="s-lit"/><circle cx="-110" cy="664" r="4" class="s-warm"/><circle cx="-90" cy="664" r="4" class="s-lit"/><circle cx="-70" cy="664" r="4" class="s-lit"/><circle cx="-50" cy="664" r="4" class="s-lit"/><circle cx="-30" cy="664" r="4" class="s-warm"/><circle cx="-10" cy="664" r="4" class="s-lit"/><circle cx="10" cy="664" r="4" class="s-lit"/><circle cx="30" cy="664" r="4" class="s-lit"/><circle cx="50" cy="664" r="4" class="s-warm"/><circle cx="70" cy="664" r="4" class="s-lit"/><circle cx="90" cy="664" r="4" class="s-lit"/><circle cx="110" cy="664" r="4" class="s-lit"/><circle cx="130" cy="664" r="4" class="s-warm"/><circle cx="150" cy="664" r="4" class="s-lit"/><circle cx="170" cy="664" r="4" class="s-lit"/><circle cx="190" cy="664" r="4" class="s-lit"/>
+            <path d="M-150 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z M62 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z" class="s-seat"/>
+
+            <path d="M-240 740 V1980" class="s-rib"/><path d="M-120 740 V1980" class="s-rib"/><path d="M0 740 V1980" class="s-rib"/><path d="M120 740 V1980" class="s-rib"/><path d="M240 740 V1980" class="s-rib"/>
+            <!-- Payload bay -->
+            <rect x="-150" y="764" width="300" height="7" rx="3.5" class="s-lamp"/><path d="M-150 771 L-270 994 H270 L150 771 Z" fill="url(#gBeam)"/>
+            <ellipse cx="0" cy="1098" rx="150" ry="16" class="s-stand"/>
+            <path d="M0 800 C20 830 26 860 26 890 V1070 H-26 V890 C-26 860 -20 830 0 800 Z" fill="url(#gHull)"/>
+            <path d="M-26 990 L-74 1064 V1092 L-26 1070 Z M26 990 L74 1064 V1092 L26 1070 Z" fill="url(#gPaint)"/>
+            <path d="M-320 930 H-60 l24 -18 M-60 930 l24 18 M320 930 H60 l-24 -18 M60 930 l-24 18" class="s-arm"/>
+            <rect x="-300" y="820" width="74" height="250" rx="8" class="s-crate"/>
+            <rect x="226" y="820" width="74" height="250" rx="8" class="s-crate"/>
+            <path d="M-288 850 h50 m-50 34 h50 m-50 34 h50 M238 850 h50 m-50 34 h50 m-50 34 h50" class="s-strap"/>
+
+            <!-- Cargo hold -->
+            <rect x="-150" y="1182" width="300" height="7" rx="3.5" class="s-lamp"/><path d="M-150 1189 L-270 1412 H270 L150 1189 Z" fill="url(#gBeam)"/>
+            <path d="M-320 1230 H320 M-200 1230 v40 M200 1230 v40" class="s-arm"/>
+            <g><rect x="-296" y="1420" width="130" height="112" rx="6" class="s-crate"/><path d="M-257 1420 v112 M-205 1420 v112" class="s-strap"/><rect x="-247" y="1460" width="31" height="22" rx="2" class="s-tag"/></g><g><rect x="-296" y="1312" width="104" height="104" rx="6" class="s-crate"/><path d="M-265 1312 v104 M-223 1312 v104" class="s-strap"/><rect x="-256" y="1349" width="25" height="21" rx="2" class="s-tag"/></g><g><rect x="-158" y="1448" width="96" height="84" rx="6" class="s-crate"/><path d="M-129 1448 v84 M-91 1448 v84" class="s-strap"/><rect x="-122" y="1478" width="23" height="17" rx="2" class="s-tag"/></g><g><rect x="170" y="1408" width="126" height="124" rx="6" class="s-crate"/><path d="M208 1408 v124 M258 1408 v124" class="s-strap"/><rect x="218" y="1453" width="30" height="25" rx="2" class="s-tag"/></g><g><rect x="196" y="1300" width="100" height="104" rx="6" class="s-crate"/><path d="M226 1300 v104 M266 1300 v104" class="s-strap"/><rect x="234" y="1337" width="24" height="21" rx="2" class="s-tag"/></g><g><rect x="70" y="1456" width="92" height="76" rx="6" class="s-crate"/><path d="M98 1456 v76 M134 1456 v76" class="s-strap"/><rect x="105" y="1483" width="22" height="15" rx="2" class="s-tag"/></g><g><rect x="-54" y="1440" width="116" height="92" rx="6" class="s-crate"/><path d="M-19 1440 v92 M27 1440 v92" class="s-strap"/><rect x="-10" y="1473" width="28" height="18" rx="2" class="s-tag"/></g>
+
+            <!-- Fuel tanks -->
+            <clipPath id="tank0"><rect x="-272" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-272" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank0)"><rect x="-272" y="1690" width="152" height="250" class="s-fuel" style="transition-delay:0.0s"/></g><rect x="-252" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M-196 1940 V1990" class="s-pipe"/><clipPath id="tank1"><rect x="-76" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-76" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank1)"><rect x="-76" y="1714" width="152" height="226" class="s-fuel" style="transition-delay:0.18s"/></g><rect x="-56" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M0 1940 V1990" class="s-pipe"/><clipPath id="tank2"><rect x="120" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="120" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank2)"><rect x="120" y="1738" width="152" height="202" class="s-fuel" style="transition-delay:0.36s"/></g><rect x="140" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M196 1940 V1990" class="s-pipe"/>
+            <path d="M-196 1990 H196" class="s-pipe"/>
+
+            <!-- Engine room -->
+            <path d="M-196 1990 V2130 H-60 M196 1990 V2130 H60 M0 1990 V2160" class="s-pipe"/>
+            <circle cx="-180" cy="2150" r="58" class="s-pump"/><circle cx="-180" cy="2150" r="24" class="s-hub"/>
+            <circle cx="180" cy="2150" r="58" class="s-pump"/><circle cx="180" cy="2150" r="24" class="s-hub"/>
+            <rect x="-74" y="2110" width="148" height="190" rx="46" fill="url(#gMetal)"/>
+            <path d="M-74 2160 H74 M-74 2210 H74 M-74 2260 H74" class="s-ring"/>
+            <circle cx="0" cy="2186" r="17" class="s-warm"/>
+
+            <!-- Decks -->
+            <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 2010 H320" class="s-deck"/>
+            <path d="M-320 706 H320 M-320 1126 H320 M-320 1546 H320 M-320 1996 H320" class="s-deck-light"/>
+          </g>
+          <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+        </g>
+
+        <!-- Outer shell: two halves that slide apart -->
+        <g id="skin">
+          <g id="skin-l">
+            <path d="M-318 1760 L-560 2250 V2480 L-290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C-150 160 -320 360 -320 640 V2200 L-260 2330 H0 Z" fill="url(#gHull)"/>
+            <path d="M0 0 C-75 80 -155 170 -216 275 Q-108 306 0 306 Z" fill="url(#gPaint)"/>
+            <path d="M-320 1900 H0 V1960 H-320 Z M-320 1984 H0 V2000 H-320 Z" fill="url(#gPaint)"/>
+            <path d="M-320 720 H0 M-320 1140 H0 M-320 1560 H0 M-320 2100 H0 M-190 720 V1140 M-190 1560 V1900" class="s-seam"/>
+          </g>
+          <g id="skin-r">
+            <path d="M318 1760 L560 2250 V2480 L290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C150 160 320 360 320 640 V2200 L260 2330 H0 Z" fill="url(#gHull)"/>
+            <path d="M0 0 C75 80 155 170 216 275 Q108 306 0 306 Z" fill="url(#gPaint)"/>
+            <path d="M320 1900 H0 V1960 H320 Z M320 1984 H0 V2000 H320 Z" fill="url(#gPaint)"/>
+            <path d="M320 720 H0 M320 1140 H0 M320 1560 H0 M320 2100 H0 M190 720 V1140 M190 1560 V1900" class="s-seam"/>
+          </g>
+          <g id="skin-front">
+            <path d="M-120 400 H120 L172 540 H-172 Z" class="s-glass"/>
+            <path d="M-42 400 L-58 540 M42 400 L58 540" class="s-glass-bar"/>
+            <circle cx="0" cy="850" r="58" class="s-glass"/>
+            <path d="M0 1710 V2420" class="s-fin-front"/>
+            <text transform="translate(30 1650) rotate(-90)" class="s-name">SREEVENKAT</text>
+          </g>
+        </g>
+        <g id="deck-labels"><a href="#about" tabindex="-1" class="deck-label"><rect x="330" y="440" width="560" height="140" fill="transparent"/><path d="M300 510 H410"/><circle cx="300" cy="510" r="9"/><text x="430" y="508" class="dl-name">Cockpit</text><text x="430" y="560" class="dl-sub">About me</text></a><a href="#launch-day" tabindex="-1" class="deck-label"><rect x="330" y="860" width="560" height="140" fill="transparent"/><path d="M300 930 H410"/><circle cx="300" cy="930" r="9"/><text x="430" y="928" class="dl-name">Payload bay</text><text x="430" y="980" class="dl-sub">My rocket launch</text></a><a href="#projects" tabindex="-1" class="deck-label"><rect x="330" y="1280" width="560" height="140" fill="transparent"/><path d="M300 1350 H410"/><circle cx="300" cy="1350" r="9"/><text x="430" y="1348" class="dl-name">Cargo hold</text><text x="430" y="1400" class="dl-sub">Projects</text></a><a href="#skills" tabindex="-1" class="deck-label"><rect x="330" y="1710" width="560" height="140" fill="transparent"/><path d="M300 1780 H410"/><circle cx="300" cy="1780" r="9"/><text x="430" y="1778" class="dl-name">Fuel tanks</text><text x="430" y="1830" class="dl-sub">What I use</text></a><a href="#contact" tabindex="-1" class="deck-label"><rect x="330" y="2120" width="560" height="140" fill="transparent"/><path d="M300 2190 H410"/><circle cx="300" cy="2190" r="9"/><text x="430" y="2188" class="dl-name">Engine room</text><text x="430" y="2240" class="dl-sub">Contact</text></a></g>
+      </g>
+    </svg>
+    <div class="dim" id="dim"></div>
   </div>
 
-  <!-- The rocket flies around the page after liftoff -->
-  <div id="trail" aria-hidden="true"></div>
-  <div id="flyer" aria-hidden="true"></div>
+  <!-- Small map of the ship: the dot shows where you are -->
+  <svg class="minimap" viewBox="-360 -60 720 2820" aria-hidden="true">
+    <path d="M0 0 C150 160 320 360 320 640 L320 2200 L260 2330 L-260 2330 L-320 2200 L-320 640 C-320 360 -150 160 0 0 Z"/><path d="M-120 2330 L-190 2700 H190 L120 2330"/>
+    <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 2010 H320"/>
+    <circle id="map-dot" cx="0" cy="300" r="105"/>
+  </svg>
 
   <header class="nav" id="nav">
     <a href="#top" class="logo"><span class="logo-dot"></span>Sreevenkat</a>
@@ -55,66 +182,16 @@
           <a href="#projects" class="btn primary">My projects</a>
           <a href="#contact" class="btn ghost">Contact</a>
         </div>
+        <p class="scroll-hint">Scroll to go inside the ship</p>
       </div>
 
-      <!-- Launch scene -->
-      <div class="launch" id="launch">
-        <div class="countdown" id="countdown">T-3</div>
-        <div class="tower"></div>
-        <div class="rocket-move">
-          <div class="rocket-shake">
-            <svg class="rocket" viewBox="0 0 120 260" aria-label="Rocket">
-              <defs>
-                <linearGradient id="body" x1="0" x2="1">
-                  <stop offset="0" stop-color="#e9eef7"/>
-                  <stop offset=".5" stop-color="#ffffff"/>
-                  <stop offset="1" stop-color="#cfd8e8"/>
-                </linearGradient>
-                <linearGradient id="nose" x1="0" x2="1">
-                  <stop offset="0" style="stop-color:var(--rocket-1)"/>
-                  <stop offset="1" style="stop-color:var(--rocket-2)"/>
-                </linearGradient>
-                <linearGradient id="fin" x1="0" x2="1">
-                  <stop offset="0" style="stop-color:var(--rocket-3)"/>
-                  <stop offset="1" style="stop-color:var(--rocket-4)"/>
-                </linearGradient>
-                <radialGradient id="glass" cx=".35" cy=".35">
-                  <stop offset="0" stop-color="#b8f3ff"/>
-                  <stop offset="1" stop-color="#1fa2c9"/>
-                </radialGradient>
-              </defs>
-              <!-- fins -->
-              <path d="M30 150 L6 205 L6 225 L34 205 Z" fill="url(#fin)"/>
-              <path d="M90 150 L114 205 L114 225 L86 205 Z" fill="url(#fin)"/>
-              <!-- body -->
-              <path d="M60 8 C88 40 92 90 90 150 L90 210 L30 210 L30 150 C28 90 32 40 60 8 Z" fill="url(#body)" stroke="#b5c0d4" stroke-width="1.5"/>
-              <!-- nose cone -->
-              <path d="M60 8 C76 26 84 46 87 66 L33 66 C36 46 44 26 60 8 Z" fill="url(#nose)"/>
-              <!-- stripes -->
-              <rect x="30" y="168" width="60" height="8" style="fill:var(--rocket-4)"/>
-              <rect x="30" y="180" width="60" height="4" style="fill:var(--rocket-5)"/>
-              <!-- window -->
-              <circle cx="60" cy="108" r="17" fill="#ffffff" stroke="#b5c0d4" stroke-width="2"/>
-              <circle cx="60" cy="108" r="12" fill="url(#glass)"/>
-              <circle cx="55" cy="103" r="3.5" fill="#ffffff" opacity=".8"/>
-              <!-- center fin -->
-              <path d="M56 160 L64 160 L64 222 L56 222 Z" fill="url(#fin)"/>
-              <!-- engine bell -->
-              <path d="M40 210 L80 210 L86 228 L34 228 Z" fill="#5b6478"/>
-            </svg>
-            <div class="flame">
-              <div class="flame-outer"></div>
-              <div class="flame-inner"></div>
-            </div>
-          </div>
-        </div>
-        <div class="smoke" id="smoke"></div>
-        <div class="pad"></div>
-        <div class="ground"></div>
-        <button class="relaunch" id="relaunch" type="button">Launch again</button>
-      </div>
     </section>
 
+    <!-- The shell opens while you scroll through this empty space -->
+    <div class="enter"></div>
+
+    <!-- COCKPIT -->
+    <div class="room" data-room="cockpit">
     <!-- SCROLL STATEMENT: words light up as you scroll -->
     <section class="statement" id="statement" aria-label="Intro">
       <div class="statement-sticky">
@@ -126,7 +203,7 @@
     <section id="about" class="section reveal">
       <h2>About me</h2>
       <div class="about-grid">
-        <div class="about-text">
+        <div class="about-text panel">
           <p>
             I started coding because I wanted to build things I'd actually use.
             These days most of what I make is aimed at a real problem someone
@@ -164,6 +241,11 @@
       </div>
     </section>
 
+    </div>
+    <div class="travel"></div>
+
+    <!-- PAYLOAD BAY -->
+    <div class="room" data-room="payload">
     <!-- LAUNCH DAY: pinned media, text steps scroll past -->
     <section id="launch-day" class="story">
       <div class="story-media" id="story-media">
@@ -195,6 +277,11 @@
       </div>
     </section>
 
+    </div>
+    <div class="travel"></div>
+
+    <!-- CARGO HOLD -->
+    <div class="room" data-room="cargo">
     <!-- PROJECTS -->
     <section id="projects" class="hscroll">
       <div class="hscroll-sticky">
@@ -253,28 +340,29 @@
       </div>
     </section>
 
+    </div>
+    <div class="travel"></div>
+
+    <!-- FUEL TANKS -->
+    <div class="room" data-room="tanks">
     <!-- SKILLS -->
     <section id="skills" class="section reveal">
       <h2>What I use</h2>
-      <dl class="skills-list">
+      <dl class="skills-list panel">
         <div><dt>Languages</dt><dd>JavaScript and Python, coded with AI using Claude Code</dd></div>
         <div><dt>Tools</dt><dd>Streamlit, Google Apps Script, GitHub, Antigravity IDE</dd></div>
         <div><dt>Learning</dt><dd>Rocketry, and building apps and websites with AI</dd></div>
       </dl>
     </section>
 
+    </div>
+    <div class="travel"></div>
+
+    <!-- ENGINE ROOM -->
+    <div class="room" data-room="engine">
     <!-- CONTACT -->
     <section id="contact" class="section reveal contact">
       <h2>Contact</h2>
-      <svg class="constellation" viewBox="0 0 600 220" aria-hidden="true">
-        <polyline points="40,170 120,110 210,140 300,60 390,100 470,40 560,90" />
-        <polyline points="210,140 260,200 360,180 390,100" />
-        <g>
-          <circle cx="40" cy="170" r="3"/><circle cx="120" cy="110" r="4"/><circle cx="210" cy="140" r="3"/>
-          <circle cx="300" cy="60" r="5"/><circle cx="390" cy="100" r="3"/><circle cx="470" cy="40" r="4"/>
-          <circle cx="560" cy="90" r="3"/><circle cx="260" cy="200" r="3"/><circle cx="360" cy="180" r="4"/>
-        </g>
-      </svg>
       <p>Send me a message here, or email me directly.</p>
       <form class="contact-form" id="contact-form">
         <div class="form-row">
@@ -301,6 +389,10 @@
         <a class="btn ghost" href="https://github.com/Sreevenkat28" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
+    </div>
+
+    <!-- The camera pulls back out and the shell closes -->
+    <div class="outro"></div>
   </main>
 
   <footer>

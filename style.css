@@ -419,61 +419,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
   transform: rotate(25deg);
 }
 
-.pitch {
-  position: relative; height: 110px; margin-top: 1rem; border-radius: 16px; overflow: hidden;
-  background:
-    linear-gradient(180deg, transparent 55%, hsl(40 45% 72% / .55) 55%, hsl(40 40% 62% / .55) 100%),
-    linear-gradient(180deg, hsl(130 35% 70% / .35), hsl(130 35% 55% / .35));
-  border: 1px solid var(--line);
-}
-[data-theme="dark"] .pitch {
-  background:
-    linear-gradient(180deg, transparent 55%, hsl(40 25% 35% / .5) 55%, hsl(40 25% 28% / .5) 100%),
-    linear-gradient(180deg, hsl(130 25% 22% / .45), hsl(130 25% 16% / .45));
-}
-.crease { position: absolute; right: 26%; bottom: 8px; width: 2px; height: 40px; background: rgba(255, 255, 255, .8); }
-.stumps { position: absolute; right: 15%; bottom: 18px; width: 26px; height: 56px; }
-.stumps span {
-  position: absolute; bottom: 0; width: 4px; height: 52px; border-radius: 2px;
-  background: linear-gradient(90deg, #f3e2c0, #d8b77f);
-}
-.stumps span:nth-child(1) { left: 0; } .stumps span:nth-child(2) { left: 11px; } .stumps span:nth-child(3) { left: 22px; }
-.bail { position: absolute; top: 0; width: 13px; height: 3px; border-radius: 2px; background: #c9a063; }
-.bail-1 { left: 0; } .bail-2 { left: 13px; }
-.ball {
-  position: absolute; left: 6%; bottom: 70px; width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #f07a6a, #c0262b 50%, #7d1015);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
-}
-.ball::after {
-  content: ""; position: absolute; inset: 1px 5px; border-left: 1px dashed rgba(255,255,255,.8); border-right: 1px dashed rgba(255,255,255,.8);
-  transform: rotate(25deg);
-}
-.howzat {
-  position: absolute; left: 50%; top: 12px; transform: translateX(-50%) scale(.6);
-  font-weight: 800; font-size: 1.05rem; color: var(--accent); opacity: 0; white-space: nowrap;
-}
-.pitch.bowled .ball { animation: bowl .9s cubic-bezier(.3, .1, .6, 1) forwards; }
-.pitch.bowled .bail-1 { animation: bail1 .9s .85s ease-out forwards; }
-.pitch.bowled .bail-2 { animation: bail2 .9s .85s ease-out forwards; }
-.pitch.bowled .stumps span:nth-child(2) { animation: wobble .4s .85s; }
-.pitch.bowled .howzat { animation: howzat .5s 1s forwards; }
-@keyframes bowl {
-  0% { left: 6%; bottom: 70px; transform: rotate(0); }
-  55% { left: 52%; bottom: 10px; }
-  100% { left: calc(85% - 22px); bottom: 34px; transform: rotate(720deg); }
-}
-@keyframes bail1 { to { transform: translate(-22px, -60px) rotate(-200deg); opacity: 0; } }
-@keyframes bail2 { to { transform: translate(26px, -70px) rotate(240deg); opacity: 0; } }
-@keyframes wobble { 30% { transform: rotate(8deg); } 70% { transform: rotate(-5deg); } }
-@keyframes howzat { to { opacity: 1; transform: translateX(-50%) scale(1); } }
-.bowl-btn {
-  margin-top: .8rem; padding: .45rem 1rem; border-radius: 999px; cursor: pointer;
-  font: 600 .88rem -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-  color: var(--accent); background: var(--soft); border: 1px solid var(--line);
-  transition: background .2s, transform .15s;
-}
-.bowl-btn:hover { background: var(--hover); transform: translateY(-1px); }
 
 /* ===== Email ===== */
 .email-card {

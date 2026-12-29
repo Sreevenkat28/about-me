@@ -38,17 +38,6 @@ for (let i = 0; i < 28; i++) {
   $("launch").appendChild(s);
 }
 
-// ===== Cricket: bowl a ball at the stumps =====
-const pitch = $("pitch");
-let bowlTimer = null;
-$("bowl").addEventListener("click", () => {
-  clearTimeout(bowlTimer);
-  pitch.classList.remove("bowled");
-  void pitch.offsetWidth; // restart the animation
-  pitch.classList.add("bowled");
-  bowlTimer = setTimeout(() => pitch.classList.remove("bowled"), 3200);
-});
-
 // ===== Copy email =====
 const copyBtn = $("copy-email");
 copyBtn.addEventListener("click", async () => {

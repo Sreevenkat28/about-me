@@ -11,14 +11,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Space outside the ship -->
+  <!-- Stars -->
   <div class="sky" aria-hidden="true">
     <div id="stars"></div>
   </div>
 
-  <!-- The rocket ship. script.js moves a "camera" around this drawing as you scroll. -->
+  <!-- The ship, taken apart. It sits beside the page; script.js slides it to the part you're reading about. -->
   <div class="stage" id="stage" aria-hidden="true">
-    <svg id="ship" class="flame-on" viewBox="-2800 -115 5600 3350">
+    <svg id="ship" viewBox="-1000 -95 1560 4350">
       <defs>
         <linearGradient id="gHull" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="320" y2="0">
           <stop offset="0" stop-color="#7c8ba8"/><stop offset=".3" stop-color="#f3f6fb"/>
@@ -49,26 +49,20 @@
         </radialGradient>
         <clipPath id="hullClip"><path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z"/></clipPath>
         <clipPath id="windowClip"><path d="M-150 372 H150 L226 572 H-226 Z"/></clipPath>
+        <clipPath id="band0"><rect x="-340" y="-20" width="680" height="740"/></clipPath>
+        <clipPath id="band1"><rect x="-340" y="720" width="680" height="420"/></clipPath>
+        <clipPath id="band2"><rect x="-340" y="1140" width="680" height="420"/></clipPath>
+        <clipPath id="band3"><rect x="-340" y="1560" width="680" height="420"/></clipPath>
+        <clipPath id="band4"><rect x="-340" y="1980" width="680" height="450"/></clipPath>
+        <clipPath id="band5"><rect x="-340" y="2430" width="680" height="340"/></clipPath>
       </defs>
-
-      <g id="ship-body">
-        <!-- Engine flame and nozzle -->
-        <g transform="translate(0 420)">
-        <g class="flames">
-          <path d="M-172 2694 Q-150 2960 0 3260 Q150 2960 172 2694 Z" fill="url(#gFlame)"/>
-          <path d="M-84 2694 Q-70 2850 0 3010 Q70 2850 84 2694 Z" fill="url(#gCore)"/>
-        </g>
-        <path d="M-60 2320 H60 L52 2400 Q80 2560 186 2700 H-186 Q-80 2560 -52 2400 Z" fill="url(#gMetal)"/>
-        <path d="M-66 2470 H66 M-98 2550 H98 M-140 2630 H140" class="s-ring"/>
-
-        </g>
-
-        <!-- Inside of the ship -->
-        <g id="inside">
-          <g clip-path="url(#hullClip)">
+      <path d="M0 600 V3200" class="s-axis"/>
+      <g id="parts">
+        <!-- Cockpit -->
+        <g class="part" transform="translate(0 0)">
+          <g clip-path="url(#band0)">
+            <g clip-path="url(#hullClip)">
             <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
-
-            <!-- Cockpit -->
             <rect x="-330" y="180" width="660" height="520" fill="url(#gWall)"/>
             <g clip-path="url(#windowClip)">
               <rect x="-240" y="360" width="480" height="220" fill="#030714"/>
@@ -83,9 +77,18 @@
             <path d="M-186 640 l18 -10 18 6 20 -14 18 8 20 -6 M-66 633 h40 l8 -12 10 22 10 -14 h62 M104 642 v-12 m16 12 v-20 m16 20 v-8 m16 8 v-16 m16 16 v-22" class="s-graph"/>
             <circle cx="-190" cy="664" r="4" class="s-warm"/><circle cx="-170" cy="664" r="4" class="s-lit"/><circle cx="-150" cy="664" r="4" class="s-lit"/><circle cx="-130" cy="664" r="4" class="s-lit"/><circle cx="-110" cy="664" r="4" class="s-warm"/><circle cx="-90" cy="664" r="4" class="s-lit"/><circle cx="-70" cy="664" r="4" class="s-lit"/><circle cx="-50" cy="664" r="4" class="s-lit"/><circle cx="-30" cy="664" r="4" class="s-warm"/><circle cx="-10" cy="664" r="4" class="s-lit"/><circle cx="10" cy="664" r="4" class="s-lit"/><circle cx="30" cy="664" r="4" class="s-lit"/><circle cx="50" cy="664" r="4" class="s-warm"/><circle cx="70" cy="664" r="4" class="s-lit"/><circle cx="90" cy="664" r="4" class="s-lit"/><circle cx="110" cy="664" r="4" class="s-lit"/><circle cx="130" cy="664" r="4" class="s-warm"/><circle cx="150" cy="664" r="4" class="s-lit"/><circle cx="170" cy="664" r="4" class="s-lit"/><circle cx="190" cy="664" r="4" class="s-lit"/>
             <path d="M-150 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z M62 700 V600 q0 -34 38 -34 h12 q38 0 38 34 V700 Z" class="s-seat"/>
-
-            <path d="M-240 740 V2400" class="s-rib"/><path d="M-120 740 V2400" class="s-rib"/><path d="M0 740 V2400" class="s-rib"/><path d="M120 740 V2400" class="s-rib"/><path d="M240 740 V2400" class="s-rib"/>
-            <!-- Crew cabin -->
+            <path d="M-320 720 H320" class="s-deck"/>
+            <path d="M-320 706 H320" class="s-deck-light"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+        <!-- Crew cabin -->
+        <g class="part" transform="translate(0 110)">
+          <g clip-path="url(#band1)">
+            <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M-240 740 V2750 M-120 740 V2750 M0 740 V2750 M120 740 V2750 M240 740 V2750" class="s-rib"/>
             <rect x="-150" y="764" width="300" height="7" rx="3.5" class="s-lamp"/>
             <clipPath id="portClip"><circle cx="0" cy="915" r="96"/></clipPath>
             <g clip-path="url(#portClip)">
@@ -96,9 +99,19 @@
             <rect x="-306" y="800" width="130" height="312" rx="6" class="s-shelf"/><rect x="-296" y="825" width="17" height="65" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 44% 50%)"/><rect x="-277" y="837" width="11" height="53" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 45% 54%)"/><rect x="-264" y="839" width="11" height="51" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 39% 38%)"/><rect x="-251" y="825" width="9" height="65" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 49% 46%)"/><rect x="-240" y="822" width="17" height="68" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 50% 39%)"/><rect x="-221" y="826" width="9" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 31% 35%)"/><rect x="-210" y="835" width="11" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 30% 58%)"/><rect x="-197" y="832" width="17" height="58" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 48% 60%)"/><rect x="-302" y="890" width="122" height="6" class="s-rail"/><rect x="-296" y="916" width="11" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 50% 43%)"/><rect x="-283" y="932" width="17" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 44% 54%)"/><rect x="-264" y="919" width="14" height="61" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 59% 60%)"/><rect x="-248" y="924" width="9" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 54% 41%)"/><rect x="-237" y="932" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 48% 58%)"/><rect x="-221" y="920" width="9" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 57% 43%)"/><rect x="-210" y="930" width="17" height="50" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 57% 55%)"/><rect x="-302" y="980" width="122" height="6" class="s-rail"/><rect x="-296" y="1016" width="9" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 59% 35%)"/><rect x="-285" y="1010" width="17" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 43% 36%)"/><rect x="-266" y="1014" width="11" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 32% 43%)"/><rect x="-253" y="1022" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 54% 37%)"/><rect x="-237" y="1015" width="11" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 30% 35%)"/><rect x="-224" y="1007" width="17" height="63" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 51% 51%)"/><rect x="-205" y="1008" width="11" height="62" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 36% 57%)"/><rect x="-302" y="1070" width="122" height="6" class="s-rail"/><rect x="176" y="800" width="130" height="312" rx="6" class="s-shelf"/><rect x="186" y="829" width="11" height="61" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 33% 46%)"/><rect x="199" y="836" width="17" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 38% 61%)"/><rect x="218" y="842" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 35% 46%)"/><rect x="234" y="841" width="9" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 36% 48%)"/><rect x="245" y="842" width="14" height="48" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 40% 60%)"/><rect x="261" y="830" width="14" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 32% 36%)"/><rect x="277" y="824" width="11" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 30% 53%)"/><rect x="180" y="890" width="122" height="6" class="s-rail"/><rect x="186" y="921" width="14" height="59" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 44% 38%)"/><rect x="202" y="914" width="17" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 57% 46%)"/><rect x="221" y="912" width="11" height="68" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 39% 41%)"/><rect x="234" y="926" width="11" height="54" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 53% 54%)"/><rect x="247" y="920" width="11" height="60" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 49% 36%)"/><rect x="260" y="931" width="17" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 33% 35%)"/><rect x="279" y="925" width="14" height="55" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 38% 47%)"/><rect x="180" y="980" width="122" height="6" class="s-rail"/><rect x="186" y="1013" width="17" height="57" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 35% 57%)"/><rect x="205" y="1018" width="9" height="52" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 45% 51%)"/><rect x="216" y="1014" width="9" height="56" rx="1.5" style="fill:hsl(calc(var(--h) + 0) 59% 40%)"/><rect x="227" y="1020" width="9" height="50" rx="1.5" style="fill:hsl(calc(var(--h) + 14) 43% 48%)"/><rect x="238" y="1021" width="11" height="49" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 35% 43%)"/><rect x="251" y="1006" width="14" height="64" rx="1.5" style="fill:hsl(calc(var(--h) + -30) 34% 36%)"/><rect x="267" y="1018" width="14" height="52" rx="1.5" style="fill:hsl(calc(var(--h) + 30) 40% 55%)"/><rect x="283" y="1004" width="11" height="66" rx="1.5" style="fill:hsl(calc(var(--h) + -18) 59% 34%)"/><rect x="180" y="1070" width="122" height="6" class="s-rail"/>
             <path d="M-130 1112 V1062 q0 -14 14 -14 H116 q14 0 14 14 V1112 Z" class="s-seat"/>
             <rect x="-118" y="1034" width="70" height="26" rx="11" class="s-crate"/>
-
+            <path d="M-320 720 H320 M-320 1140 H320" class="s-deck"/>
+            <path d="M-320 1126 H320" class="s-deck-light"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+        <!-- Payload bay -->
+        <g class="part" transform="translate(0 220)">
+          <g clip-path="url(#band2)">
+            <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M-240 740 V2750 M-120 740 V2750 M0 740 V2750 M120 740 V2750 M240 740 V2750" class="s-rib"/>
             <g transform="translate(0 420)">
-            <!-- Payload bay -->
             <rect x="-150" y="764" width="300" height="7" rx="3.5" class="s-lamp"/><path d="M-150 771 L-270 994 H270 L150 771 Z" fill="url(#gBeam)"/>
             <ellipse cx="0" cy="1098" rx="150" ry="16" class="s-stand"/>
             <path d="M0 800 C20 830 26 860 26 890 V1070 H-26 V890 C-26 860 -20 830 0 800 Z" fill="url(#gHull)"/>
@@ -107,69 +120,110 @@
             <rect x="-300" y="820" width="74" height="250" rx="8" class="s-crate"/>
             <rect x="226" y="820" width="74" height="250" rx="8" class="s-crate"/>
             <path d="M-288 850 h50 m-50 34 h50 m-50 34 h50 M238 850 h50 m-50 34 h50 m-50 34 h50" class="s-strap"/>
-
-            <!-- Cargo hold -->
+            </g>
+            <path d="M-320 1140 H320 M-320 1560 H320" class="s-deck"/>
+            <path d="M-320 1546 H320" class="s-deck-light"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+        <!-- Cargo hold -->
+        <g class="part" transform="translate(0 330)">
+          <g clip-path="url(#band3)">
+            <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M-240 740 V2750 M-120 740 V2750 M0 740 V2750 M120 740 V2750 M240 740 V2750" class="s-rib"/>
+            <g transform="translate(0 420)">
             <rect x="-150" y="1182" width="300" height="7" rx="3.5" class="s-lamp"/><path d="M-150 1189 L-270 1412 H270 L150 1189 Z" fill="url(#gBeam)"/>
             <path d="M-320 1230 H320 M-200 1230 v40 M200 1230 v40" class="s-arm"/>
             <g><rect x="-296" y="1420" width="130" height="112" rx="6" class="s-crate"/><path d="M-257 1420 v112 M-205 1420 v112" class="s-strap"/><rect x="-247" y="1460" width="31" height="22" rx="2" class="s-tag"/></g><g><rect x="-296" y="1312" width="104" height="104" rx="6" class="s-crate"/><path d="M-265 1312 v104 M-223 1312 v104" class="s-strap"/><rect x="-256" y="1349" width="25" height="21" rx="2" class="s-tag"/></g><g><rect x="-158" y="1448" width="96" height="84" rx="6" class="s-crate"/><path d="M-129 1448 v84 M-91 1448 v84" class="s-strap"/><rect x="-122" y="1478" width="23" height="17" rx="2" class="s-tag"/></g><g><rect x="170" y="1408" width="126" height="124" rx="6" class="s-crate"/><path d="M208 1408 v124 M258 1408 v124" class="s-strap"/><rect x="218" y="1453" width="30" height="25" rx="2" class="s-tag"/></g><g><rect x="196" y="1300" width="100" height="104" rx="6" class="s-crate"/><path d="M226 1300 v104 M266 1300 v104" class="s-strap"/><rect x="234" y="1337" width="24" height="21" rx="2" class="s-tag"/></g><g><rect x="70" y="1456" width="92" height="76" rx="6" class="s-crate"/><path d="M98 1456 v76 M134 1456 v76" class="s-strap"/><rect x="105" y="1483" width="22" height="15" rx="2" class="s-tag"/></g><g><rect x="-54" y="1440" width="116" height="92" rx="6" class="s-crate"/><path d="M-19 1440 v92 M27 1440 v92" class="s-strap"/><rect x="-10" y="1473" width="28" height="18" rx="2" class="s-tag"/></g>
-
-            <!-- Fuel tanks -->
+            </g>
+            <path d="M-320 1560 H320 M-320 1980 H320" class="s-deck"/>
+            <path d="M-320 1966 H320" class="s-deck-light"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+        <!-- Fuel tanks -->
+        <g class="part" transform="translate(0 440)">
+          <g clip-path="url(#band4)">
+            <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M-240 740 V2750 M-120 740 V2750 M0 740 V2750 M120 740 V2750 M240 740 V2750" class="s-rib"/>
+            <g transform="translate(0 420)">
             <clipPath id="tank0"><rect x="-272" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-272" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank0)"><rect x="-272" y="1690" width="152" height="250" class="s-fuel" style="transition-delay:0.0s"/></g><rect x="-252" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M-196 1940 V1990" class="s-pipe"/><clipPath id="tank1"><rect x="-76" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-76" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank1)"><rect x="-76" y="1714" width="152" height="226" class="s-fuel" style="transition-delay:0.18s"/></g><rect x="-56" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M0 1940 V1990" class="s-pipe"/><clipPath id="tank2"><rect x="120" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="120" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank2)"><rect x="120" y="1738" width="152" height="202" class="s-fuel" style="transition-delay:0.36s"/></g><rect x="140" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M196 1940 V1990" class="s-pipe"/>
             <path d="M-196 1990 H196" class="s-pipe"/>
+            </g>
+            <path d="M-320 1980 H320 M-320 2430 H320" class="s-deck"/>
+            <path d="M-320 2416 H320" class="s-deck-light"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+        <!-- Engine room -->
+        <g class="part" transform="translate(0 550)">
+          <path d="M300 2440 L530 2700 V2900 L262 2745 Z M-300 2440 L-530 2700 V2900 L-262 2745 Z" fill="url(#gPaint)"/>
+        <g transform="translate(0 420)">
+        <g class="flames">
+          <path d="M-172 2694 Q-150 2960 0 3260 Q150 2960 172 2694 Z" fill="url(#gFlame)"/>
+          <path d="M-84 2694 Q-70 2850 0 3010 Q70 2850 84 2694 Z" fill="url(#gCore)"/>
+        </g>
+        <path d="M-60 2320 H60 L52 2400 Q80 2560 186 2700 H-186 Q-80 2560 -52 2400 Z" fill="url(#gMetal)"/>
+        <path d="M-66 2470 H66 M-98 2550 H98 M-140 2630 H140" class="s-ring"/>
 
-            <!-- Engine room -->
+        </g>
+          <g clip-path="url(#band5)">
+            <g clip-path="url(#hullClip)">
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" fill="url(#gWall)"/>
+            <path d="M-240 740 V2750 M-120 740 V2750 M0 740 V2750 M120 740 V2750 M240 740 V2750" class="s-rib"/>
+            <g transform="translate(0 420)">
             <path d="M-196 1990 V2130 H-60 M196 1990 V2130 H60 M0 1990 V2160" class="s-pipe"/>
             <circle cx="-180" cy="2150" r="58" class="s-pump"/><circle cx="-180" cy="2150" r="24" class="s-hub"/>
             <circle cx="180" cy="2150" r="58" class="s-pump"/><circle cx="180" cy="2150" r="24" class="s-hub"/>
             <rect x="-74" y="2110" width="148" height="190" rx="46" fill="url(#gMetal)"/>
             <path d="M-74 2160 H74 M-74 2210 H74 M-74 2260 H74" class="s-ring"/>
             <circle cx="0" cy="2186" r="17" class="s-warm"/>
-
             </g>
-
-            <!-- Decks -->
-            <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 1980 H320 M-320 2430 H320" class="s-deck"/>
-            <path d="M-320 706 H320 M-320 1126 H320 M-320 1546 H320 M-320 1966 H320 M-320 2416 H320" class="s-deck-light"/>
-          </g>
-          <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
-        </g>
-
-        <!-- Outer shell: two halves that slide apart -->
-        <g id="skin">
-          <g id="skin-l">
-            <path transform="translate(0 420)" d="M-318 1760 L-560 2250 V2480 L-290 2290 Z" fill="url(#gPaint)"/>
-            <path d="M0 0 C-150 160 -320 360 -320 640 V2620 L-260 2750 H0 Z" fill="url(#gHull)"/>
-            <path d="M0 0 C-75 80 -155 170 -216 275 Q-108 306 0 306 Z" fill="url(#gPaint)"/>
-            <path transform="translate(0 420)" d="M-320 1900 H0 V1960 H-320 Z M-320 1984 H0 V2000 H-320 Z" fill="url(#gPaint)"/>
-            <path d="M-320 720 H0 M-320 1140 H0 M-320 1560 H0 M-320 1980 H0 M-320 2520 H0 M-190 720 V1140 M-190 1980 V2320" class="s-seam"/>
-          </g>
-          <g id="skin-r">
-            <path transform="translate(0 420)" d="M318 1760 L560 2250 V2480 L290 2290 Z" fill="url(#gPaint)"/>
-            <path d="M0 0 C150 160 320 360 320 640 V2620 L260 2750 H0 Z" fill="url(#gHull)"/>
-            <path d="M0 0 C75 80 155 170 216 275 Q108 306 0 306 Z" fill="url(#gPaint)"/>
-            <path transform="translate(0 420)" d="M320 1900 H0 V1960 H320 Z M320 1984 H0 V2000 H320 Z" fill="url(#gPaint)"/>
-            <path d="M320 720 H0 M320 1140 H0 M320 1560 H0 M320 1980 H0 M320 2520 H0 M190 720 V1140 M190 1980 V2320" class="s-seam"/>
-          </g>
-          <g id="skin-front">
-            <path d="M-120 400 H120 L172 540 H-172 Z" class="s-glass"/>
-            <path d="M-42 400 L-58 540 M42 400 L58 540" class="s-glass-bar"/>
-            <circle cx="0" cy="850" r="58" class="s-glass"/><circle cx="0" cy="1180" r="58" class="s-glass"/>
-            <path d="M0 2130 V2840" class="s-fin-front"/>
-            <text transform="translate(30 2070) rotate(-90)" class="s-name">SREEVENKAT</text>
+            <path d="M-320 2430 H320" class="s-deck"/>
+            </g>
+            <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
           </g>
         </g>
-        <g id="deck-labels"><a href="#about" tabindex="-1" class="deck-label"><rect x="330" y="440" width="560" height="140" fill="transparent"/><path d="M300 510 H410"/><circle cx="300" cy="510" r="9"/><text x="430" y="508" class="dl-name">Cockpit</text><text x="430" y="560" class="dl-sub">About me</text></a><a href="#books" tabindex="-1" class="deck-label"><rect x="330" y="860" width="560" height="140" fill="transparent"/><path d="M300 930 H410"/><circle cx="300" cy="930" r="9"/><text x="430" y="928" class="dl-name">Crew cabin</text><text x="430" y="980" class="dl-sub">Books I have read</text></a><a href="#launch-day" tabindex="-1" class="deck-label"><rect x="330" y="1280" width="560" height="140" fill="transparent"/><path d="M300 1350 H410"/><circle cx="300" cy="1350" r="9"/><text x="430" y="1348" class="dl-name">Payload bay</text><text x="430" y="1400" class="dl-sub">My rocket launch</text></a><a href="#projects" tabindex="-1" class="deck-label"><rect x="330" y="1700" width="560" height="140" fill="transparent"/><path d="M300 1770 H410"/><circle cx="300" cy="1770" r="9"/><text x="430" y="1768" class="dl-name">Cargo hold</text><text x="430" y="1820" class="dl-sub">Projects</text></a><a href="#skills" tabindex="-1" class="deck-label"><rect x="330" y="2130" width="560" height="140" fill="transparent"/><path d="M300 2200 H410"/><circle cx="300" cy="2200" r="9"/><text x="430" y="2198" class="dl-name">Fuel tanks</text><text x="430" y="2250" class="dl-sub">What I use</text></a><a href="#contact" tabindex="-1" class="deck-label"><rect x="330" y="2540" width="560" height="140" fill="transparent"/><path d="M300 2610 H410"/><circle cx="300" cy="2610" r="9"/><text x="430" y="2608" class="dl-name">Engine room</text><text x="430" y="2660" class="dl-sub">Contact</text></a></g>
+      </g>
+      <g id="deck-labels">
+        <a href="#about" tabindex="-1" class="deck-label">
+          <rect x="-980" y="400" width="640" height="190" fill="transparent"/>
+          <path d="M-970 510 H-380" class="dl-line"/><path d="M-342 510 L-388 488 V532 Z" class="dl-head"/>
+          <text x="-970" y="486" class="dl-name">Cockpit</text><text x="-970" y="574" class="dl-sub">About me</text>
+        </a>
+        <a href="#books" tabindex="-1" class="deck-label">
+          <rect x="-980" y="930" width="640" height="190" fill="transparent"/>
+          <path d="M-970 1040 H-380" class="dl-line"/><path d="M-342 1040 L-388 1018 V1062 Z" class="dl-head"/>
+          <text x="-970" y="1016" class="dl-name">Crew cabin</text><text x="-970" y="1104" class="dl-sub">Books I have read</text>
+        </a>
+        <a href="#launch-day" tabindex="-1" class="deck-label">
+          <rect x="-980" y="1460" width="640" height="190" fill="transparent"/>
+          <path d="M-970 1570 H-380" class="dl-line"/><path d="M-342 1570 L-388 1548 V1592 Z" class="dl-head"/>
+          <text x="-970" y="1546" class="dl-name">Payload bay</text><text x="-970" y="1634" class="dl-sub">My rocket launch</text>
+        </a>
+        <a href="#projects" tabindex="-1" class="deck-label">
+          <rect x="-980" y="1990" width="640" height="190" fill="transparent"/>
+          <path d="M-970 2100 H-380" class="dl-line"/><path d="M-342 2100 L-388 2078 V2122 Z" class="dl-head"/>
+          <text x="-970" y="2076" class="dl-name">Cargo hold</text><text x="-970" y="2164" class="dl-sub">Projects</text>
+        </a>
+        <a href="#skills" tabindex="-1" class="deck-label">
+          <rect x="-980" y="2535" width="640" height="190" fill="transparent"/>
+          <path d="M-970 2645 H-380" class="dl-line"/><path d="M-342 2645 L-388 2623 V2667 Z" class="dl-head"/>
+          <text x="-970" y="2621" class="dl-name">Fuel tanks</text><text x="-970" y="2709" class="dl-sub">What I use</text>
+        </a>
+        <a href="#contact" tabindex="-1" class="deck-label">
+          <rect x="-980" y="3040" width="640" height="190" fill="transparent"/>
+          <path d="M-970 3150 H-380" class="dl-line"/><path d="M-342 3150 L-388 3128 V3172 Z" class="dl-head"/>
+          <text x="-970" y="3126" class="dl-name">Engine room</text><text x="-970" y="3214" class="dl-sub">Contact</text>
+        </a>
       </g>
     </svg>
-    <div class="dim" id="dim"></div>
   </div>
-
-  <!-- Small map of the ship: the dot shows where you are -->
-  <svg class="minimap" viewBox="-360 -60 720 3240" aria-hidden="true">
-    <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z"/><path d="M-120 2750 L-190 3120 H190 L120 2750"/>
-    <path d="M-320 720 H320 M-320 1140 H320 M-320 1560 H320 M-320 1980 H320 M-320 2430 H320"/>
-    <circle id="map-dot" cx="0" cy="300" r="105"/>
-  </svg>
 
   <header class="nav" id="nav">
     <a href="#top" class="logo"><span class="logo-dot"></span>Sreevenkat</a>
@@ -198,13 +252,10 @@
           <a href="#projects" class="btn primary">My projects</a>
           <a href="#contact" class="btn ghost">Contact</a>
         </div>
-        <p class="scroll-hint">Scroll to go inside the ship</p>
+        <p class="scroll-hint">Scroll down to go through the ship, one part at a time.</p>
       </div>
 
     </section>
-
-    <!-- The shell opens while you scroll through this empty space -->
-    <div class="enter"></div>
 
     <!-- COCKPIT -->
     <div class="room" data-room="cockpit">
@@ -258,7 +309,6 @@
     </section>
 
     </div>
-    <div class="travel"></div>
 
     <!-- CREW CABIN -->
     <div class="room" data-room="cabin">
@@ -323,7 +373,6 @@
       <p class="cover-credit">Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and Amar Chitra Katha</p>
     </section>
     </div>
-    <div class="travel"></div>
 
     <!-- PAYLOAD BAY -->
     <div class="room" data-room="payload">
@@ -359,7 +408,6 @@
     </section>
 
     </div>
-    <div class="travel"></div>
 
     <!-- CARGO HOLD -->
     <div class="room" data-room="cargo">
@@ -429,7 +477,6 @@
     </section>
 
     </div>
-    <div class="travel"></div>
 
     <!-- FUEL TANKS -->
     <div class="room" data-room="tanks">
@@ -444,7 +491,6 @@
     </section>
 
     </div>
-    <div class="travel"></div>
 
     <!-- ENGINE ROOM -->
     <div class="room" data-room="engine">
@@ -478,9 +524,6 @@
       </div>
     </section>
     </div>
-
-    <!-- The camera pulls back out and the shell closes -->
-    <div class="outro"></div>
   </main>
 
   <footer>

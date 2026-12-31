@@ -445,29 +445,24 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .9re
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
 /* =====================================================================
-   The rocket ship
+   The rocket ship, taken apart
    ===================================================================== */
-.stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-#ship { position: absolute; inset: 0; width: 100%; height: 100%; animation: arrive 1.8s cubic-bezier(.16, .8, .2, 1) both; }
+.stage { position: fixed; top: 80px; right: 0; bottom: 0; width: 40vw; z-index: 0; pointer-events: none; }
+#ship { display: block; width: 100%; height: 100%; animation: arrive 1.4s cubic-bezier(.16, .8, .2, 1) both; }
 @keyframes arrive { from { transform: translateY(70vh); } to { transform: none; } }
-.dim { /* darkens the room behind the text so it stays readable */
-  position: absolute; inset: 0; opacity: 0;
-  background: radial-gradient(ellipse at center, hsl(var(--h) 45% 4% / .66), hsl(var(--h) 45% 4% / .42));
-}
 
-/* The page scrolls in front of the ship; empty areas let clicks reach the deck labels */
-main { position: relative; z-index: 1; pointer-events: none; }
-.hero-text, .room { pointer-events: auto; }
-footer { position: relative; z-index: 1; }
-.enter { height: 150vh; }
-.travel { height: 95vh; }
-.outro { height: 110vh; }
-.room > .section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+/* Information on the left, ship on the right */
+main { max-width: none; width: 60vw; margin: 0; padding: 0 2.5rem 0 max(2rem, calc((100vw - 1500px) / 2)); }
+main, footer { position: relative; z-index: 1; }
+footer { width: 60vw; }
+.hero-text { width: min(36rem, 100%); }
+.room > .section { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
 .room > .contact { align-items: center; }
 .room .contact-form { width: 100%; }
 .scroll-hint { margin-top: 2rem; color: var(--muted); font-size: .95rem; }
+.step h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 
-/* Panels inside the ship: darker glass, so text reads well over the drawing */
+/* Panels */
 .room {
   --glass: hsl(var(--h) 26% 11% / .94);
   --muted: hsl(var(--h) 14% 76%);
@@ -498,44 +493,40 @@ footer { position: relative; z-index: 1; }
 .s-strap { fill: none; stroke: hsl(var(--h) 24% 15%); stroke-width: 6; }
 .s-tag { fill: #ffb454; }
 .s-tank { fill: hsl(var(--h) 32% 10%); stroke: #93a2bd; stroke-width: 7; }
-.s-fuel { fill: hsl(var(--h) 72% 46%); transform-box: fill-box; transform-origin: bottom; transform: scaleY(.12); transition: transform 1.8s cubic-bezier(.3, .7, .2, 1); }
-.fueled .s-fuel { transform: none; }
+.s-fuel { fill: hsl(var(--h) 72% 46%); }
 .s-shine { fill: #fff; opacity: .16; }
 .s-pipe { fill: none; stroke: #6d7c99; stroke-width: 18; stroke-linejoin: round; }
 .s-pump { fill: hsl(var(--h) 20% 26%); stroke: #8b9ab6; stroke-width: 8; }
 .s-hub { fill: #aebbd1; }
 .s-ring { fill: none; stroke: #1c2436; stroke-width: 6; opacity: .7; }
-.s-seam { fill: none; stroke: #5a6885; stroke-width: 3; opacity: .55; }
-.s-glass { fill: #0a1c3e; stroke: #66758f; stroke-width: 11; stroke-linejoin: round; }
-.s-glass-bar { fill: none; stroke: #66758f; stroke-width: 9; }
-.s-fin-front { fill: none; stroke: var(--rocket-2); stroke-width: 22; stroke-linecap: round; }
-.s-name { font: 700 84px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; letter-spacing: 8px; fill: #26324a; }
+.s-axis { fill: none; stroke: #8b9ab6; stroke-width: 5; stroke-dasharray: 22 18; }
 
-.flames { opacity: 0; transition: opacity .5s; }
-.flame-on .flames { opacity: 1; }
-.flame-on .flames path { transform-box: fill-box; transform-origin: top; animation: burn .45s ease-in-out infinite alternate; }
-.flame-on .flames path + path { animation-duration: .35s; }
+.flames path { transform-box: fill-box; transform-origin: top; animation: burn .45s ease-in-out infinite alternate; }
+.flames path + path { animation-duration: .35s; }
 @keyframes burn { to { transform: scaleY(.9) scaleX(.96); } }
 
-/* Names of the ship's parts, shown when the camera pulls back */
-.deck-label { pointer-events: auto; cursor: pointer; opacity: .5; transition: opacity .3s; }
-.deck-label path { fill: none; stroke: #c4d2ec; stroke-width: 4; }
-.deck-label circle { fill: #c4d2ec; }
-.dl-name, .dl-sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #f1f5ff; }
-.dl-name { font-size: 62px; font-weight: 650; }
-.dl-sub { font-size: 42px; fill: #aab8d4; }
-.deck-label.hot, .deck-label:hover { opacity: 1; }
-.deck-label.hot path { stroke: var(--accent); }
-.deck-label.hot circle { fill: var(--accent); }
+/* Arrows and names */
+.part, .deck-label { transition: opacity .4s; }
+.focus .part { opacity: .32; }
+.focus .part.on { opacity: 1; }
+.deck-label { pointer-events: auto; cursor: pointer; }
+.focus .deck-label { opacity: .4; }
+.focus .deck-label.on, .deck-label:hover { opacity: 1; }
+.dl-line { fill: none; stroke: #c4d2ec; stroke-width: 6; }
+.dl-head { fill: #c4d2ec; }
+.deck-label.on .dl-line { stroke: var(--accent); }
+.deck-label.on .dl-head { fill: var(--accent); }
+.dl-name, .dl-sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+.dl-name { font-size: 84px; font-weight: 650; fill: #f1f5ff; }
+.dl-sub { font-size: 54px; fill: #aab8d4; }
 
-/* Small map of the ship */
-.minimap { position: fixed; right: 18px; top: 50%; width: 36px; height: 162px; margin-top: -81px; z-index: 15; pointer-events: none; }
-.minimap path { fill: none; stroke: #8b9ab6; stroke-width: 34; opacity: .75; }
-.minimap circle { fill: var(--accent); stroke: #fff; stroke-width: 30; }
-@media (max-width: 1200px) { .minimap { display: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .enter, .travel, .outro { height: 30vh; }
+/* Small screens: the ship becomes a strip under the menu and the page scrolls below it */
+@media (max-width: 900px) {
+  .stage { top: 0; left: 0; width: auto; bottom: auto; height: calc(112px + 24vh); padding-top: 112px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  main, footer { width: auto; }
+  main { padding: 24vh 1.25rem 0; }
+  .story-media { top: calc(24vh + 128px); height: 42vh; }
+  .story-layer { max-height: 42vh; }
 }
 
 /* ===== Books ===== */
@@ -568,3 +559,7 @@ footer { position: relative; z-index: 1; }
 .contact-form input, .contact-form textarea, .story-layer img, .story-layer video { border-radius: 6px; }
 .book img, .book-more p { border-radius: 3px; }
 .book img { box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+
+/* Narrower screens: stack things that no longer fit side by side */
+@media (max-width: 1250px) { .about-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { #ship { animation: none; } }

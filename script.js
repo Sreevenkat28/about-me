@@ -78,10 +78,13 @@ launchVideo.addEventListener("volumechange", () => { if (!launchVideo.muted) lau
 // Streamlit shows this page inside a frame, where plain "#about" links can
 // load the wrong page. So every in-page link is handled here instead.
 const nav = $("nav");
+// Height covered at the top: the menu, plus the ship strip on small screens
+const sideBySide = () => innerWidth > 900;
+const topCover = () => (sideBySide() ? nav.offsetHeight + 24 : $("stage").offsetHeight + 12);
 function scrollToId(id) {
   const target = id && id !== "top" ? document.getElementById(id) : null;
   const top = target
-    ? target.getBoundingClientRect().top + scrollY - nav.offsetHeight - 24
+    ? target.getBoundingClientRect().top + scrollY - topCover()
     : 0;
   window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
 }
@@ -99,7 +102,7 @@ const sections = navLinks.map((a) => document.getElementById(a.getAttribute("hre
 const navRow = nav.querySelector("nav");
 let lastActive = null;
 function updateActiveLink() {
-  const line = nav.offsetHeight + 80;
+  const line = topCover() + 60;
   let current = -1;
   sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= line) current = i; });
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
@@ -136,14 +139,6 @@ $("year").textContent = new Date().getFullYear();
 // Scroll storytelling: everything below is driven by scroll position
 // =====================================================================
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
-
-// --- Opening text eases away as you scroll past it ---
-const heroText = document.querySelector(".hero-text");
-function updateHero() {
-  const p = clamp01(scrollY / (innerHeight * 0.8));
-  heroText.style.transform = `translateY(${-p * 50}px) scale(${1 - p * 0.05})`;
-  heroText.style.opacity = String(1 - p);
-}
 
 // --- Statement: words light up one by one ---
 const statement = $("statement");
@@ -212,7 +207,6 @@ function onStoryScroll() {
   ticking = true;
   requestAnimationFrame(() => {
     ticking = false;
-    if (!reduceMotion) updateHero();
     updateStatement();
     updateStory();
   });
@@ -221,150 +215,79 @@ addEventListener("scroll", onStoryScroll, { passive: true });
 onStoryScroll();
 
 // =====================================================================
-// The ship: a camera flies around the drawing as you scroll
+// The ship: slides to the part that matches the section you're reading
 // =====================================================================
-// Drawing units: the ship is centred on x = 0, nose at y = 0, nozzle at y = 3120.
-const stage = $("stage");
 const ship = $("ship");
-const shipBody = $("ship-body");
-const inside = $("inside");
-const skin = $("skin");
-const skinL = $("skin-l");
-const skinR = $("skin-r");
-const skinFront = $("skin-front");
-const deckLabels = $("deck-labels");
-const dim = $("dim");
-const mapDot = $("map-dot");
-const labelLinks = [...deckLabels.querySelectorAll("a")];
 const rooms = [...document.querySelectorAll(".room")];
-const ROOM_Y = { cockpit: 510, cabin: 930, payload: 1350, cargo: 1770, tanks: 2200, engine: 2900 };
+const parts = [...document.querySelectorAll("#parts .part")];
+const labels = [...document.querySelectorAll("#deck-labels .deck-label")];
+const PART_Y = [470, 1040, 1570, 2100, 2645, 3270]; // middle of each part in the drawing
 
-let keys = [];      // camera stops: { at: scroll position, cam: what the camera shows there }
-let roomStart = []; // scroll position where the camera settles into each room
-let aspect = 1.6;
-
+let keys = []; // { at: scroll position, y and w: what part of the drawing shows there }
+let aspect = 1;
 function buildCamera() {
   const H = innerHeight;
-  aspect = stage.clientWidth / stage.clientHeight || 1.6;
-  // Widest view needed to fit an area of the drawing on this screen
+  const box = ship.getBoundingClientRect();
+  aspect = box.width / box.height || 1;
   const fit = (w, h) => Math.max(w, h * aspect);
-  const wide = aspect >= 1 && innerWidth > 900;
-
-  // Opening shot: beside the text on big screens, rising from below it on phones
-  const heroW = wide ? 3780 * aspect : 1300;
-  const hero = wide
-    ? { x: -0.24 * heroW, y: 1750, w: heroW, rot: 14 }
-    : { x: 0, y: -0.14 * (heroW / aspect), w: heroW, rot: 0 };
-  const view = (o) => ({ x: 0, y: 1400, w: 1000, rot: 0, open: 1, labels: 0, dim: 0, ...o });
-  const whole = { x: 0, y: 1810, w: fit(1400, 3930) };
-  const opened = view({ x: 170, y: 1580, w: fit(1500, 3480), labels: 1 });
-
-  keys = [
-    { at: 0, cam: view({ ...hero, open: 0 }) },
-    { at: H * 0.8, cam: view({ ...whole, open: 0 }) },
-    { at: H * 1.6, cam: opened },
-    { at: H * 2.0, cam: opened },
-  ];
-  roomStart = [];
+  const close = fit(1560, 560);
+  // Start on the whole ship; small screens only have room for its top
+  const first = sideBySide() ? { y: 2080, w: fit(1560, 4350) } : { y: 420, w: close };
+  keys = [{ at: 0, ...first }, { at: H * 0.2, ...first }];
   rooms.forEach((room, i) => {
     const r = room.getBoundingClientRect();
-    const top = r.top + scrollY, bottom = top + r.height;
-    const y = ROOM_Y[room.dataset.room];
-    const cam = view({ y, w: aspect >= 1 ? Math.max(760, 400 * aspect) * (room.dataset.room === "engine" ? 1.55 : 1) : 440, dim: 1 });
-    if (i > 0) { // pull back to see the ship, halfway between the two rooms
-      const prev = keys[keys.length - 1];
-      const start = top - H * 0.4;
-      keys.push({
-        at: (prev.at + start) / 2,
-        cam: view({ x: 170, y: (prev.cam.y + y) / 2, w: fit(1400, 1350), labels: 1 }),
-      });
-    }
-    roomStart.push(top - H * 0.4);
-    keys.push({ at: top - H * 0.4, cam }, { at: bottom - H * 0.6, cam });
+    const top = r.top + scrollY;
+    const view = { y: PART_Y[i], w: close };
+    keys.push({ at: top - H * 0.45, ...view }, { at: top + r.height - H * 0.7, ...view });
   });
-  const end = document.documentElement.scrollHeight - H;
-  keys.push({ at: end, cam: view({ ...whole, open: 0 }) });
   for (let i = 1; i < keys.length; i++) keys[i].at = Math.max(keys[i].at, keys[i - 1].at + 1);
 }
 
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const mix = (a, b, t) => a + (b - a) * t;
-
-function cameraAt(pos) {
-  if (pos <= keys[0].at) return keys[0].cam;
+function viewAt(pos) {
   const i = keys.findIndex((k) => k.at >= pos);
-  if (i < 0) return keys[keys.length - 1].cam;
+  if (i <= 0) return keys[i < 0 ? keys.length - 1 : 0];
   const a = keys[i - 1], b = keys[i];
   const raw = (pos - a.at) / (b.at - a.at);
-  if (reduceMotion) return raw < 0.5 ? a.cam : b.cam;
-  if (a.cam === b.cam) return a.cam;
-  const t = ease(raw);
-  const w = Math.exp(mix(Math.log(a.cam.w), Math.log(b.cam.w), t)); // even zoom speed
-  const ratio = b.cam.w / a.cam.w;
-  // Move sideways in step with the zoom, so the target slides straight into view
-  const m = Math.abs(ratio - 1) > 0.05 ? (w - a.cam.w) / (b.cam.w - a.cam.w) : t;
-  const c = { w, x: mix(a.cam.x, b.cam.x, m), y: mix(a.cam.y, b.cam.y, m) };
-  for (const k of ["rot", "open", "labels", "dim"]) c[k] = mix(a.cam[k], b.cam[k], t);
-  return c;
+  const t = reduceMotion ? Math.round(raw) : raw * raw * (3 - 2 * raw);
+  return { y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t };
 }
 
-let shown = "", hotLabel = -1;
+let shownBox = "", activePart = -2;
 function drawShip(pos) {
-  const c = cameraAt(pos);
-  const h = c.w / aspect;
-  const box = `${(c.x - c.w / 2).toFixed(1)} ${(c.y - h / 2).toFixed(1)} ${c.w.toFixed(1)} ${h.toFixed(1)}`;
-  const state = box + c.rot + c.open + c.labels + c.dim;
-  if (state !== shown) {
-    shown = state;
-    ship.setAttribute("viewBox", box);
-    shipBody.setAttribute("transform", `rotate(${c.rot.toFixed(2)} 0 1600)`);
-    // The shell: halves slide apart, then fade
-    skin.style.display = c.open > 0.995 ? "none" : "";
-    inside.style.display = c.open < 0.005 ? "none" : "";
-    const fade = String(1 - clamp01((c.open - 0.35) / 0.65));
-    skinL.setAttribute("transform", `translate(${(-460 * c.open).toFixed(1)} 0)`);
-    skinR.setAttribute("transform", `translate(${(460 * c.open).toFixed(1)} 0)`);
-    skinL.style.opacity = skinR.style.opacity = fade;
-    skinFront.style.opacity = String(clamp01(1 - c.open * 5));
-    deckLabels.style.opacity = String(clamp01(c.labels * 1.6 - 0.6));
-    deckLabels.style.display = c.labels < 0.4 ? "none" : "";
-    dim.style.opacity = String(c.dim);
-    mapDot.setAttribute("cy", String(Math.round(c.dim > 0.5 ? c.y : Math.min(2750, Math.max(300, c.y)))));
+  const v = viewAt(pos), h = v.w / aspect;
+  const box = `${(-220 - v.w / 2).toFixed(1)} ${(v.y - h / 2).toFixed(1)} ${v.w.toFixed(1)} ${h.toFixed(1)}`;
+  if (box !== shownBox) { shownBox = box; ship.setAttribute("viewBox", box); }
+  // Light up the part you're reading about; at the very top they're all lit
+  let now = -1;
+  rooms.forEach((room, i) => { if (room.getBoundingClientRect().top <= innerHeight * 0.55) now = i; });
+  if (now !== activePart) {
+    activePart = now;
+    ship.classList.toggle("focus", now >= 0);
+    parts.forEach((p, i) => p.classList.toggle("on", i === now));
+    labels.forEach((l, i) => l.classList.toggle("on", i === now));
   }
-  // Light up the part of the ship you're heading into
-  let next = roomStart.findIndex((at) => at >= pos - 2);
-  if (next < 0) next = rooms.length - 1;
-  if (next !== hotLabel) {
-    hotLabel = next;
-    labelLinks.forEach((a, i) => a.classList.toggle("hot", i === next));
-  }
-  // Only burn the engine while it can be seen
-  ship.classList.toggle("flame-on", pos < innerHeight * 2.4 || pos > roomStart[5] - innerHeight);
-  ship.classList.toggle("fueled", pos > roomStart[4] - innerHeight * 0.4);
 }
 
-// The camera follows the scroll with a little lag, which makes it feel smooth
-let camPos = scrollY, camFrame = 0;
+// The ship follows the scroll with a little lag, which makes it feel smooth
+let shipPos = scrollY, shipFrame = 0;
 function followScroll() {
-  camPos += (scrollY - camPos) * (reduceMotion ? 1 : 0.16);
-  if (Math.abs(scrollY - camPos) < 0.5) camPos = scrollY;
-  drawShip(camPos);
-  camFrame = camPos === scrollY ? 0 : requestAnimationFrame(followScroll);
+  shipPos += (scrollY - shipPos) * (reduceMotion ? 1 : 0.14);
+  if (Math.abs(scrollY - shipPos) < 0.5) shipPos = scrollY;
+  drawShip(shipPos);
+  shipFrame = shipPos === scrollY ? 0 : requestAnimationFrame(followScroll);
 }
-const wakeCamera = () => { if (!camFrame) camFrame = requestAnimationFrame(followScroll); };
+const wakeShip = () => { if (!shipFrame) shipFrame = requestAnimationFrame(followScroll); };
 
 function measure() {
   updateBookArrows();
   updateProjectArrows();
   buildCamera();
-  shown = "";
   onStoryScroll();
   onScroll();
-  wakeCamera();
+  wakeShip();
 }
-addEventListener("scroll", wakeCamera, { passive: true });
+addEventListener("scroll", wakeShip, { passive: true });
 addEventListener("resize", measure);
 addEventListener("load", measure); // re-measure once fonts and images are in
 new ResizeObserver(measure).observe(document.querySelector("main"));
 measure();
-

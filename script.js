@@ -255,7 +255,7 @@ function buildCamera() {
   finaleEnd = document.documentElement.scrollHeight - H;
   const whole = { y: 1800, w: fit(1560, 3950) };
   keys.push({ ...keys[keys.length - 1], at: finaleStart });
-  keys.push({ at: finaleStart + (finaleEnd - finaleStart) * 0.4, ...whole });
+  keys.push({ at: finaleStart + (finaleEnd - finaleStart) * 0.5, ...whole });
   for (let i = 1; i < keys.length; i++) keys[i].at = Math.max(keys[i].at, keys[i - 1].at + 1);
 }
 
@@ -268,15 +268,37 @@ function viewAt(pos) {
   return { y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t };
 }
 
-// Ending, p from 0 to 1: pieces join, the shell closes, the ship flies off.
-// Scrolling back up plays it in reverse.
+// Takeoff: runs on its own once the ship has closed. Scrolling back up brings it back.
+const FLIGHT_MS = 2600;
+let flight = 0, flightGoal = 0, flightFrame = 0, flightLast = 0;
+function drawFlight() {
+  const burn = clamp01(flight / 0.25);                    // engine builds up first
+  const lift = Math.pow(clamp01((flight - 0.2) / 0.8), 2.4); // then it speeds away
+  flames.setAttribute("transform", `translate(0 2694) scale(1 ${(1 + burn * 0.8).toFixed(2)}) translate(0 -2694)`);
+  shipBody.setAttribute("transform", `translate(0 ${(-lift * 5600).toFixed(1)})`);
+}
+function flyStep(now) {
+  const passed = Math.min(50, now - flightLast) / FLIGHT_MS;
+  flightLast = now;
+  // Coming back is quicker than leaving
+  flight = flightGoal ? Math.min(1, flight + passed) : Math.max(0, flight - passed * 3);
+  drawFlight();
+  flightFrame = flight === flightGoal ? 0 : requestAnimationFrame(flyStep);
+}
+function setFlight(goal) {
+  if (reduceMotion || goal === flightGoal) return;
+  flightGoal = goal;
+  if (!flightFrame) { flightLast = performance.now(); flightFrame = requestAnimationFrame(flyStep); }
+}
+
+// Ending, p from 0 to 1 as you scroll: pieces join, the shell closes, then it takes off
 let shownEnding = -1;
 function drawEnding(p) {
   if (p === shownEnding) return;
   shownEnding = p;
   const part = (from, to) => { const t = clamp01((p - from) / (to - from)); return t * t * (3 - 2 * t); };
-  const join = part(0, 0.4), close = part(0.38, 0.62);
-  const fly = reduceMotion ? 0 : Math.pow(clamp01((p - 0.68) / 0.3), 2);
+  const join = part(0, 0.5), close = part(0.45, 0.82);
+  setFlight(close === 1 ? 1 : 0);
   parts.forEach((g, i) => g.setAttribute("transform", `translate(0 ${(i * GAP * (1 - join)).toFixed(1)})`));
   shipAxis.style.opacity = String(1 - join);
   deckLabels.style.opacity = String(clamp01(1 - join * 3));
@@ -286,8 +308,6 @@ function drawEnding(p) {
   $("skin-l").setAttribute("transform", `translate(${(-420 * (1 - close)).toFixed(1)} 0)`);
   $("skin-r").setAttribute("transform", `translate(${(420 * (1 - close)).toFixed(1)} 0)`);
   $("skin-front").style.opacity = String(clamp01(close * 5 - 4));
-  flames.setAttribute("transform", `translate(0 2694) scale(1 ${(1 + fly * 0.8).toFixed(2)}) translate(0 -2694)`);
-  shipBody.setAttribute("transform", `translate(0 ${(-fly * 5600).toFixed(1)})`);
 }
 
 let shownBox = "", activePart = -2, endingOn = false;

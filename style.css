@@ -570,7 +570,7 @@ footer { width: 60vw; }
 @media (max-width: 900px) { #ship { animation: none; } }
 
 /* Ending: scroll space for the ship to close up and fly away */
-.finale { height: 240vh; }
+.finale { height: 180vh; }
 .finale-text {
   position: sticky; top: 45vh;
   font: 700 clamp(2rem, 4.5vw, 3.4rem)/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;

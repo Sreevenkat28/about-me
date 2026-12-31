@@ -56,7 +56,8 @@
         <clipPath id="band4"><rect x="-340" y="1980" width="680" height="450"/></clipPath>
         <clipPath id="band5"><rect x="-340" y="2430" width="680" height="340"/></clipPath>
       </defs>
-      <path d="M0 600 V3200" class="s-axis"/>
+      <g id="ship-body">
+      <path id="ship-axis" d="M0 600 V3200" class="s-axis"/>
       <g id="parts">
         <!-- Cockpit -->
         <g class="part" transform="translate(0 0)">
@@ -164,7 +165,7 @@
         <g class="part" transform="translate(0 550)">
           <path d="M300 2440 L530 2700 V2900 L262 2745 Z M-300 2440 L-530 2700 V2900 L-262 2745 Z" fill="url(#gPaint)"/>
         <g transform="translate(0 420)">
-        <g class="flames">
+        <g class="flames" id="flames">
           <path d="M-172 2694 Q-150 2960 0 3260 Q150 2960 172 2694 Z" fill="url(#gFlame)"/>
           <path d="M-84 2694 Q-70 2850 0 3010 Q70 2850 84 2694 Z" fill="url(#gCore)"/>
         </g>
@@ -187,6 +188,31 @@
             <path d="M-320 2430 H320" class="s-deck"/>
             </g>
             <path d="M0 0 C150 160 320 360 320 640 L320 2620 L260 2750 L-260 2750 L-320 2620 L-320 640 C-320 360 -150 160 0 0 Z" class="s-hull"/>
+          </g>
+        </g>
+      </g>
+        <!-- Outer shell, only seen when the ship closes at the end -->
+        <g id="skin" style="display:none">
+          <g id="skin-l">
+            <path transform="translate(0 420)" d="M-318 1760 L-560 2250 V2480 L-290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C-150 160 -320 360 -320 640 V2620 L-260 2750 H0 Z" fill="url(#gHull)"/>
+            <path d="M0 0 C-75 80 -155 170 -216 275 Q-108 306 0 306 Z" fill="url(#gPaint)"/>
+            <path transform="translate(0 420)" d="M-320 1900 H0 V1960 H-320 Z M-320 1984 H0 V2000 H-320 Z" fill="url(#gPaint)"/>
+            <path d="M-320 720 H0 M-320 1140 H0 M-320 1560 H0 M-320 1980 H0 M-320 2520 H0 M-190 720 V1140 M-190 1980 V2320" class="s-seam"/>
+          </g>
+          <g id="skin-r">
+            <path transform="translate(0 420)" d="M318 1760 L560 2250 V2480 L290 2290 Z" fill="url(#gPaint)"/>
+            <path d="M0 0 C150 160 320 360 320 640 V2620 L260 2750 H0 Z" fill="url(#gHull)"/>
+            <path d="M0 0 C75 80 155 170 216 275 Q108 306 0 306 Z" fill="url(#gPaint)"/>
+            <path transform="translate(0 420)" d="M320 1900 H0 V1960 H320 Z M320 1984 H0 V2000 H320 Z" fill="url(#gPaint)"/>
+            <path d="M320 720 H0 M320 1140 H0 M320 1560 H0 M320 1980 H0 M320 2520 H0 M190 720 V1140 M190 1980 V2320" class="s-seam"/>
+          </g>
+          <g id="skin-front">
+            <path d="M-120 400 H120 L172 540 H-172 Z" class="s-glass"/>
+            <path d="M-42 400 L-58 540 M42 400 L58 540" class="s-glass-bar"/>
+            <circle cx="0" cy="850" r="58" class="s-glass"/><circle cx="0" cy="1180" r="58" class="s-glass"/>
+            <path d="M0 2130 V2840" class="s-fin-front"/>
+            <text transform="translate(30 2070) rotate(-90)" class="s-name">SREEVENKAT</text>
           </g>
         </g>
       </g>
@@ -523,6 +549,11 @@
         <a class="btn ghost" href="https://github.com/Sreevenkat28" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
+    </div>
+
+    <!-- ENDING: the ship closes up and flies away while this scrolls past -->
+    <div class="finale" id="finale">
+      <p class="finale-text">Thanks for visiting.</p>
     </div>
   </main>
 

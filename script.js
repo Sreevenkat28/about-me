@@ -80,7 +80,7 @@ launchVideo.addEventListener("volumechange", () => { if (!launchVideo.muted) lau
 const nav = $("nav");
 // Height covered at the top: the menu, plus the ship strip on small screens
 const sideBySide = () => innerWidth > 900;
-const topCover = () => (sideBySide() ? nav.offsetHeight + 24 : $("stage").offsetHeight + 12);
+const topCover = () => (sideBySide() ? nav.offsetHeight + 24 : innerHeight * 0.24 + 124);
 function scrollToId(id) {
   const target = id && id !== "top" ? document.getElementById(id) : null;
   const top = target
@@ -217,11 +217,21 @@ onStoryScroll();
 // =====================================================================
 // The ship: slides to the part that matches the section you're reading
 // =====================================================================
+const stage = $("stage");
 const ship = $("ship");
 const rooms = [...document.querySelectorAll(".room")];
 const parts = [...document.querySelectorAll("#parts .part")];
 const labels = [...document.querySelectorAll("#deck-labels .deck-label")];
 const PART_Y = [470, 1040, 1570, 2100, 2645, 3270]; // middle of each part in the drawing
+
+const finale = $("finale");
+const shipBody = $("ship-body");
+const shipAxis = $("ship-axis");
+const deckLabels = $("deck-labels");
+const flames = $("flames");
+const skin = $("skin");
+const GAP = 110; // space between the pieces when the ship is taken apart
+let finaleStart = Infinity, finaleEnd = Infinity;
 
 let keys = []; // { at: scroll position, y and w: what part of the drawing shows there }
 let aspect = 1;
@@ -240,6 +250,12 @@ function buildCamera() {
     const view = { y: PART_Y[i], w: close };
     keys.push({ at: top - H * 0.45, ...view }, { at: top + r.height - H * 0.7, ...view });
   });
+  // Ending: back out to the whole ship while it closes up
+  finaleStart = finale.getBoundingClientRect().top + scrollY - H * 0.5;
+  finaleEnd = document.documentElement.scrollHeight - H;
+  const whole = { y: 1800, w: fit(1560, 3950) };
+  keys.push({ ...keys[keys.length - 1], at: finaleStart });
+  keys.push({ at: finaleStart + (finaleEnd - finaleStart) * 0.4, ...whole });
   for (let i = 1; i < keys.length; i++) keys[i].at = Math.max(keys[i].at, keys[i - 1].at + 1);
 }
 
@@ -252,14 +268,44 @@ function viewAt(pos) {
   return { y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t };
 }
 
-let shownBox = "", activePart = -2;
+// Ending, p from 0 to 1: pieces join, the shell closes, the ship flies off.
+// Scrolling back up plays it in reverse.
+let shownEnding = -1;
+function drawEnding(p) {
+  if (p === shownEnding) return;
+  shownEnding = p;
+  const part = (from, to) => { const t = clamp01((p - from) / (to - from)); return t * t * (3 - 2 * t); };
+  const join = part(0, 0.4), close = part(0.38, 0.62);
+  const fly = reduceMotion ? 0 : Math.pow(clamp01((p - 0.68) / 0.3), 2);
+  parts.forEach((g, i) => g.setAttribute("transform", `translate(0 ${(i * GAP * (1 - join)).toFixed(1)})`));
+  shipAxis.style.opacity = String(1 - join);
+  deckLabels.style.opacity = String(clamp01(1 - join * 3));
+  deckLabels.style.display = join > 0.34 ? "none" : "";
+  skin.style.display = close > 0 ? "" : "none";
+  skin.style.opacity = String(clamp01(close * 1.6));
+  $("skin-l").setAttribute("transform", `translate(${(-420 * (1 - close)).toFixed(1)} 0)`);
+  $("skin-r").setAttribute("transform", `translate(${(420 * (1 - close)).toFixed(1)} 0)`);
+  $("skin-front").style.opacity = String(clamp01(close * 5 - 4));
+  flames.setAttribute("transform", `translate(0 2694) scale(1 ${(1 + fly * 0.8).toFixed(2)}) translate(0 -2694)`);
+  shipBody.setAttribute("transform", `translate(0 ${(-fly * 5600).toFixed(1)})`);
+}
+
+let shownBox = "", activePart = -2, endingOn = false;
 function drawShip(pos) {
   const v = viewAt(pos), h = v.w / aspect;
   const box = `${(-220 - v.w / 2).toFixed(1)} ${(v.y - h / 2).toFixed(1)} ${v.w.toFixed(1)} ${h.toFixed(1)}`;
   if (box !== shownBox) { shownBox = box; ship.setAttribute("viewBox", box); }
-  // Light up the part you're reading about; at the very top they're all lit
+  const ending = clamp01((pos - finaleStart) / (finaleEnd - finaleStart));
+  drawEnding(ending);
+  // Small screens: give the ship more room for the ending
+  if (stage.classList.toggle("ending", ending > 0.02) !== endingOn) {
+    endingOn = !endingOn;
+    buildCamera();
+    wakeShip();
+  }
+  // Light up the part you're reading about; at the top and the ending they're all lit
   let now = -1;
-  rooms.forEach((room, i) => { if (room.getBoundingClientRect().top <= innerHeight * 0.55) now = i; });
+  if (ending <= 0.02) rooms.forEach((room, i) => { if (room.getBoundingClientRect().top <= innerHeight * 0.55) now = i; });
   if (now !== activePart) {
     activePart = now;
     ship.classList.toggle("focus", now >= 0);
@@ -273,8 +319,9 @@ let shipPos = scrollY, shipFrame = 0;
 function followScroll() {
   shipPos += (scrollY - shipPos) * (reduceMotion ? 1 : 0.14);
   if (Math.abs(scrollY - shipPos) < 0.5) shipPos = scrollY;
+  shipFrame = 0;
   drawShip(shipPos);
-  shipFrame = shipPos === scrollY ? 0 : requestAnimationFrame(followScroll);
+  if (shipPos !== scrollY) wakeShip();
 }
 const wakeShip = () => { if (!shipFrame) shipFrame = requestAnimationFrame(followScroll); };
 

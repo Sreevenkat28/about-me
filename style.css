@@ -499,6 +499,11 @@ footer { width: 60vw; }
 .s-pump { fill: hsl(var(--h) 20% 26%); stroke: #8b9ab6; stroke-width: 8; }
 .s-hub { fill: #aebbd1; }
 .s-ring { fill: none; stroke: #1c2436; stroke-width: 6; opacity: .7; }
+.s-seam { fill: none; stroke: #5a6885; stroke-width: 3; opacity: .55; }
+.s-glass { fill: #0a1c3e; stroke: #66758f; stroke-width: 11; stroke-linejoin: round; }
+.s-glass-bar { fill: none; stroke: #66758f; stroke-width: 9; }
+.s-fin-front { fill: none; stroke: var(--rocket-2); stroke-width: 22; stroke-linecap: round; }
+.s-name { font: 700 84px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; letter-spacing: 8px; fill: #26324a; }
 .s-axis { fill: none; stroke: #8b9ab6; stroke-width: 5; stroke-dasharray: 22 18; }
 
 .flames path { transform-box: fill-box; transform-origin: top; animation: burn .45s ease-in-out infinite alternate; }
@@ -563,3 +568,16 @@ footer { width: 60vw; }
 /* Narrower screens: stack things that no longer fit side by side */
 @media (max-width: 1250px) { .about-grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { #ship { animation: none; } }
+
+/* Ending: scroll space for the ship to close up and fly away */
+.finale { height: 240vh; }
+.finale-text {
+  position: sticky; top: 45vh;
+  font: 700 clamp(2rem, 4.5vw, 3.4rem)/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  letter-spacing: -.03em;
+}
+@media (max-width: 900px) {
+  .stage.ending { height: calc(112px + 58vh); border-bottom: 0; }
+  .finale-text { top: calc(112px + 62vh); text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .finale { height: 150vh; } }

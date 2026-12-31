@@ -39,7 +39,9 @@ html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</
 html = html.replace('<script src="script.js"></script>', f"<script>{js}</script>")
 # Photos and video load from the public GitHub repo through the jsDelivr CDN,
 # since the page runs inside a frame that can't read files from this folder.
-MEDIA_CDN = "https://cdn.jsdelivr.net/gh/Sreevenkat28/about-me@main/media/"
+# The long code is the last commit that had the media files, since the repo is code only now.
+# This stops working if the repo is made private or its history is erased.
+MEDIA_CDN = "https://cdn.jsdelivr.net/gh/Sreevenkat28/about-me@c270f4fd7e00317a86f73c0a638520aedebc5260/media/"
 html = html.replace('"media/', f'"{MEDIA_CDN}')
 
 components.html(html, height=900, scrolling=True)

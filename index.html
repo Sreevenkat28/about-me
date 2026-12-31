@@ -114,7 +114,7 @@
             <g><rect x="-296" y="1420" width="130" height="112" rx="6" class="s-crate"/><path d="M-257 1420 v112 M-205 1420 v112" class="s-strap"/><rect x="-247" y="1460" width="31" height="22" rx="2" class="s-tag"/></g><g><rect x="-296" y="1312" width="104" height="104" rx="6" class="s-crate"/><path d="M-265 1312 v104 M-223 1312 v104" class="s-strap"/><rect x="-256" y="1349" width="25" height="21" rx="2" class="s-tag"/></g><g><rect x="-158" y="1448" width="96" height="84" rx="6" class="s-crate"/><path d="M-129 1448 v84 M-91 1448 v84" class="s-strap"/><rect x="-122" y="1478" width="23" height="17" rx="2" class="s-tag"/></g><g><rect x="170" y="1408" width="126" height="124" rx="6" class="s-crate"/><path d="M208 1408 v124 M258 1408 v124" class="s-strap"/><rect x="218" y="1453" width="30" height="25" rx="2" class="s-tag"/></g><g><rect x="196" y="1300" width="100" height="104" rx="6" class="s-crate"/><path d="M226 1300 v104 M266 1300 v104" class="s-strap"/><rect x="234" y="1337" width="24" height="21" rx="2" class="s-tag"/></g><g><rect x="70" y="1456" width="92" height="76" rx="6" class="s-crate"/><path d="M98 1456 v76 M134 1456 v76" class="s-strap"/><rect x="105" y="1483" width="22" height="15" rx="2" class="s-tag"/></g><g><rect x="-54" y="1440" width="116" height="92" rx="6" class="s-crate"/><path d="M-19 1440 v92 M27 1440 v92" class="s-strap"/><rect x="-10" y="1473" width="28" height="18" rx="2" class="s-tag"/></g>
 
             <!-- Fuel tanks -->
-            <clipPath id="tank0"><rect x="-272" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-272" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank0)"><rect x="-272" y="1690" width="152" height="250" class="s-fuel"/></g><rect x="-252" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M-196 1940 V1990" class="s-pipe"/><clipPath id="tank1"><rect x="-76" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-76" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank1)"><rect x="-76" y="1714" width="152" height="226" class="s-fuel"/></g><rect x="-56" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M0 1940 V1990" class="s-pipe"/><clipPath id="tank2"><rect x="120" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="120" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank2)"><rect x="120" y="1738" width="152" height="202" class="s-fuel"/></g><rect x="140" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M196 1940 V1990" class="s-pipe"/>
+            <clipPath id="tank0"><rect x="-272" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-272" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank0)"><rect x="-272" y="1690" width="152" height="250" class="s-fuel" style="transition-delay:0.0s"/></g><rect x="-252" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M-196 1940 V1990" class="s-pipe"/><clipPath id="tank1"><rect x="-76" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="-76" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank1)"><rect x="-76" y="1714" width="152" height="226" class="s-fuel" style="transition-delay:0.18s"/></g><rect x="-56" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M0 1940 V1990" class="s-pipe"/><clipPath id="tank2"><rect x="120" y="1622" width="152" height="318" rx="70"/></clipPath><rect x="120" y="1622" width="152" height="318" rx="70" class="s-tank"/><g clip-path="url(#tank2)"><rect x="120" y="1738" width="152" height="202" class="s-fuel" style="transition-delay:0.36s"/></g><rect x="140" y="1650" width="12" height="250" rx="6" class="s-shine"/><path d="M196 1940 V1990" class="s-pipe"/>
             <path d="M-196 1990 H196" class="s-pipe"/>
 
             <!-- Engine room -->
@@ -208,7 +208,7 @@
 
     <!-- COCKPIT -->
     <div class="room" data-room="cockpit">
-    <!-- BIG SENTENCE -->
+    <!-- SCROLL STATEMENT: words light up as you scroll -->
     <section class="statement" id="statement" aria-label="Intro">
       <div class="statement-sticky">
         <p class="statement-text" id="statement-text">I'm a high school student who's into AI, rocketry, and cricket.</p>
@@ -216,7 +216,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section">
+    <section id="about" class="section reveal">
       <h2>About me</h2>
       <div class="about-grid">
         <div class="about-text panel">
@@ -262,7 +262,7 @@
 
     <!-- CREW CABIN -->
     <div class="room" data-room="cabin">
-    <section id="books" class="section">
+    <section id="books" class="section reveal">
       <div class="projects-head">
         <h2>Books I have read</h2>
         <div class="row-arrows">
@@ -364,7 +364,7 @@
     <!-- CARGO HOLD -->
     <div class="room" data-room="cargo">
     <!-- PROJECTS -->
-    <section id="projects" class="section">
+    <section id="projects" class="section reveal">
       <div class="projects-head">
         <h2>Projects</h2>
         <div class="row-arrows">
@@ -434,7 +434,7 @@
     <!-- FUEL TANKS -->
     <div class="room" data-room="tanks">
     <!-- SKILLS -->
-    <section id="skills" class="section">
+    <section id="skills" class="section reveal">
       <h2>What I use</h2>
       <dl class="skills-list panel">
         <div><dt>Languages</dt><dd>JavaScript and Python, coded with AI using Claude Code</dd></div>
@@ -449,7 +449,7 @@
     <!-- ENGINE ROOM -->
     <div class="room" data-room="engine">
     <!-- CONTACT -->
-    <section id="contact" class="section contact">
+    <section id="contact" class="section reveal contact">
       <h2>Contact</h2>
       <p>Send me a message here, or email me directly.</p>
       <form class="contact-form" id="contact-form">
@@ -479,6 +479,8 @@
     </section>
     </div>
 
+    <!-- The camera pulls back out and the shell closes -->
+    <div class="outro"></div>
   </main>
 
   <footer>

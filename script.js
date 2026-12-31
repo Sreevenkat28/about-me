@@ -5,17 +5,14 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 root.dataset.theme = "dark";
 
-// ===== Stars outside the ship =====
-// Each star is drawn twice, half the layer apart, so the drift loops without a jump.
-for (let i = 0; i < 70; i++) {
-  const size = Math.random() * 2 + 0.6, x = Math.random() * 100, y = Math.random() * 50;
-  const timing = `--t:${(Math.random() * 3 + 1.5).toFixed(2)}s;animation-delay:-${(Math.random() * 4).toFixed(2)}s`;
-  for (const top of [y, y + 50]) {
-    const s = document.createElement("span");
-    s.className = "star";
-    s.style.cssText = `width:${size}px;height:${size}px;left:${x}%;top:${top}%;${timing}`;
-    $("stars").appendChild(s);
-  }
+// ===== Stars outside the ship (they stay still) =====
+for (let i = 0; i < 110; i++) {
+  const s = document.createElement("span");
+  const size = Math.random() * 2 + 0.6;
+  s.className = "star";
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;` +
+    `opacity:${(0.25 + Math.random() * 0.6).toFixed(2)}`;
+  $("stars").appendChild(s);
 }
 
 // ===== Copy email =====
@@ -122,14 +119,6 @@ addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
 
-// ===== Fade sections in as they scroll into view =====
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
 $("year").textContent = new Date().getFullYear();
 
 // =====================================================================
@@ -137,27 +126,18 @@ $("year").textContent = new Date().getFullYear();
 // =====================================================================
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-// --- Opening text eases away as you scroll past it ---
+// --- Opening text fades as the ship comes forward ---
 const heroText = document.querySelector(".hero-text");
 function updateHero() {
   const p = clamp01(scrollY / (innerHeight * 0.8));
-  heroText.style.transform = `translateY(${-p * 50}px) scale(${1 - p * 0.05})`;
   heroText.style.opacity = String(1 - p);
 }
 
-// --- Statement: words light up one by one ---
-const statement = $("statement");
+// --- Big sentence: colour the three interests ---
 const statementText = $("statement-text");
 const highlight = new Set(["AI,", "rocketry,", "cricket."]);
 statementText.innerHTML = statementText.textContent.trim().split(/\s+/)
-  .map((w) => `<span class="w${highlight.has(w) ? " hi" : ""}">${w}</span>`).join(" ");
-const words = [...statementText.querySelectorAll(".w")];
-function updateStatement() {
-  const r = statement.getBoundingClientRect();
-  const p = clamp01(-r.top / (r.height - innerHeight));
-  const lit = reduceMotion ? words.length : Math.round(clamp01(p * 1.25) * words.length);
-  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
-}
+  .map((w) => (highlight.has(w) ? `<span class="hi">${w}</span>` : w)).join(" ");
 
 // --- Launch story: the step nearest the middle of the screen picks the media ---
 const steps = [...document.querySelectorAll(".story .step")];
@@ -178,10 +158,7 @@ function updateStory() {
     activeStep = best;
     steps.forEach((st, i) => st.classList.toggle("is-active", i === best));
     const media = steps[best].dataset.media;
-    layers.forEach((l) => {
-      l.classList.toggle("is-active", l.dataset.step === media);
-      l.classList.toggle("zoom", l.dataset.step === media && best === steps.length - 1);
-    });
+    layers.forEach((l) => l.classList.toggle("is-active", l.dataset.step === media));
   }
   const videoOn = storyVisible && steps[activeStep].dataset.media === "1";
   if (videoOn && launchVideo.paused && !reduceMotion) launchVideo.play().catch(() => {});
@@ -214,7 +191,6 @@ function onStoryScroll() {
   requestAnimationFrame(() => {
     ticking = false;
     if (!reduceMotion) updateHero();
-    updateStatement();
     updateStory();
   });
 }
@@ -227,7 +203,6 @@ onStoryScroll();
 // Drawing units: the ship is centred on x = 0, nose at y = 0, nozzle at y = 3120.
 const stage = $("stage");
 const ship = $("ship");
-const shipBody = $("ship-body");
 const inside = $("inside");
 const skin = $("skin");
 const skinL = $("skin-l");
@@ -254,37 +229,25 @@ function buildCamera() {
   // Opening shot: beside the text on big screens, rising from below it on phones
   const heroW = wide ? 3780 * aspect : 1300;
   const hero = wide
-    ? { x: -0.24 * heroW, y: 1750, w: heroW, rot: 14 }
-    : { x: 0, y: -0.14 * (heroW / aspect), w: heroW, rot: 0 };
-  const view = (o) => ({ x: 0, y: 1400, w: 1000, rot: 0, open: 1, labels: 0, dim: 0, ...o });
-  const whole = { x: 0, y: 1810, w: fit(1400, 3930) };
+    ? { x: -0.24 * heroW, y: 1750, w: heroW }
+    : { x: 0, y: -0.14 * (heroW / aspect), w: heroW };
+  const view = (o) => ({ x: 0, y: 1400, w: 1000, open: 1, labels: 0, dim: 0, ...o });
   const opened = view({ x: 170, y: 1580, w: fit(1500, 3480), labels: 1 });
 
   keys = [
     { at: 0, cam: view({ ...hero, open: 0 }) },
-    { at: H * 0.8, cam: view({ ...whole, open: 0 }) },
-    { at: H * 1.6, cam: opened },
-    { at: H * 2.0, cam: opened },
+    { at: H * 0.9, cam: opened },
+    { at: H * 1.15, cam: opened },
   ];
   roomStart = [];
-  rooms.forEach((room, i) => {
+  rooms.forEach((room) => {
     const r = room.getBoundingClientRect();
     const top = r.top + scrollY, bottom = top + r.height;
     const y = ROOM_Y[room.dataset.room];
     const cam = view({ y, w: aspect >= 1 ? Math.max(760, 400 * aspect) * (room.dataset.room === "engine" ? 1.55 : 1) : 440, dim: 1 });
-    if (i > 0) { // pull back to see the ship, halfway between the two rooms
-      const prev = keys[keys.length - 1];
-      const start = top - H * 0.4;
-      keys.push({
-        at: (prev.at + start) / 2,
-        cam: view({ x: 170, y: (prev.cam.y + y) / 2, w: fit(1400, 1350), labels: 1 }),
-      });
-    }
     roomStart.push(top - H * 0.4);
     keys.push({ at: top - H * 0.4, cam }, { at: bottom - H * 0.6, cam });
   });
-  const end = document.documentElement.scrollHeight - H;
-  keys.push({ at: end, cam: view({ ...whole, open: 0 }) });
   for (let i = 1; i < keys.length; i++) keys[i].at = Math.max(keys[i].at, keys[i - 1].at + 1);
 }
 
@@ -305,7 +268,7 @@ function cameraAt(pos) {
   // Move sideways in step with the zoom, so the target slides straight into view
   const m = Math.abs(ratio - 1) > 0.05 ? (w - a.cam.w) / (b.cam.w - a.cam.w) : t;
   const c = { w, x: mix(a.cam.x, b.cam.x, m), y: mix(a.cam.y, b.cam.y, m) };
-  for (const k of ["rot", "open", "labels", "dim"]) c[k] = mix(a.cam[k], b.cam[k], t);
+  for (const k of ["open", "labels", "dim"]) c[k] = mix(a.cam[k], b.cam[k], t);
   return c;
 }
 
@@ -314,11 +277,10 @@ function drawShip(pos) {
   const c = cameraAt(pos);
   const h = c.w / aspect;
   const box = `${(c.x - c.w / 2).toFixed(1)} ${(c.y - h / 2).toFixed(1)} ${c.w.toFixed(1)} ${h.toFixed(1)}`;
-  const state = box + c.rot + c.open + c.labels + c.dim;
+  const state = box + c.open + c.labels + c.dim;
   if (state !== shown) {
     shown = state;
     ship.setAttribute("viewBox", box);
-    shipBody.setAttribute("transform", `rotate(${c.rot.toFixed(2)} 0 1600)`);
     // The shell: halves slide apart, then fade
     skin.style.display = c.open > 0.995 ? "none" : "";
     inside.style.display = c.open < 0.005 ? "none" : "";
@@ -340,8 +302,7 @@ function drawShip(pos) {
     labelLinks.forEach((a, i) => a.classList.toggle("hot", i === next));
   }
   // Only burn the engine while it can be seen
-  ship.classList.toggle("flame-on", pos < innerHeight * 2.4 || pos > roomStart[5] - innerHeight);
-  ship.classList.toggle("fueled", pos > roomStart[4] - innerHeight * 0.4);
+  ship.classList.toggle("flame-on", pos < innerHeight * 1.6 || pos > roomStart[5] - innerHeight);
 }
 
 // The camera follows the scroll with a little lag, which makes it feel smooth
